@@ -5,6 +5,12 @@ import { wedding } from "@/lib/wedding";
 
 type Props = { params: Promise<{ slug: string }> };
 
+// One share image for every guest, served as a plain file from Vercel's CDN: it loads fast
+// and has a known size, which on-device previewers (Messenger's encrypted chats, WhatsApp) need.
+// The guest's name travels in the title. og.jpg is cut from public/photos/couple-angkor.jpg:
+// left 222, top 422, 2034x1068, resized to 1200x630.
+const shareImage = { url: "/og.jpg", width: 1200, height: 630, type: "image/jpeg", alt: "Lim Mengchhun & Darina Chhim at Angkor Wat" };
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const guest = await getGuestBySlug(slug);
@@ -18,8 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: { canonical: `/i/${slug}` },
     robots: { index: false, follow: false },
-    openGraph: { title, description, type: "website", url: `/i/${slug}`, locale: "km_KH", siteName: wedding.coupleShortKm },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title, description, type: "website", url: `/i/${slug}`, locale: "km_KH", siteName: wedding.coupleShortKm, images: [shareImage] },
+    twitter: { card: "summary_large_image", title, description, images: [shareImage] },
   };
 }
 
