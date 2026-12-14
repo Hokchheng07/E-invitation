@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Invitation } from "@/components/invitation";
 import { getGuestBySlug } from "@/lib/guests";
-import { wedding } from "@/lib/wedding";
+import { siteUrl, wedding } from "@/lib/wedding";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,8 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: `/i/${slug}` },
-    robots: { index: false, follow: false },
-    openGraph: { title, description, type: "website", url: `/i/${slug}`, locale: "km_KH", siteName: wedding.coupleShortKm, images: [shareImage] },
+    openGraph: { title, description, type: "website", url: `/i/${slug}`, locale: "km_KH", siteName: wedding.coupleShortKm, images: [{ ...shareImage, secureUrl: new URL(shareImage.url, siteUrl).toString() }] },
     twitter: { card: "summary_large_image", title, description, images: [shareImage] },
   };
 }

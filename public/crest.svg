@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 360">
+  <defs>
+    <linearGradient id="gold" x1=".16" y1=".05" x2=".82" y2=".96">
+      <stop stop-color="#f7e5af"/><stop offset=".28" stop-color="#e8c675"/>
+      <stop offset=".58" stop-color="#b9873f"/><stop offset=".78" stop-color="#f0d58f"/>
+      <stop offset="1" stop-color="#a77935"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff1c4"/><stop offset="1" stop-color="#c69449"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- The pointed outer arch and its fine, carved companion grooves. -->
+    <path d="M130 38 C111 61 93 84 74 113 C55 141 42 167 43 190 C44 222 67 246 96 264 C111 273 122 283 130 298 C138 283 149 273 164 264 C193 246 216 222 217 190 C218 167 205 141 186 113 C167 84 149 61 130 38Z" stroke-width="5.2"/>
+    <path d="M130 48 C113 69 97 91 80 117 C63 143 51 168 52 190 C53 217 73 239 100 256 C114 265 125 276 130 287 C135 276 146 265 160 256 C187 239 207 217 208 190 C209 168 197 143 180 117 C163 91 147 69 130 48Z" stroke="url(#light)" stroke-width="1.15"/>
+    <path d="M130 61 C116 79 102 99 88 121 C71 146 60 169 61 190 C62 212 80 232 105 248 C117 256 127 267 130 275 C133 267 143 256 155 248 C180 232 198 212 199 190 C200 169 189 146 172 121 C158 99 144 79 130 61Z" stroke-width="1.2" stroke-opacity=".82"/>
+
+    <!-- Left hand interwoven scrolls: curled vine ends and flame leaves. -->
+    <g id="scrolls" stroke-width="2.8">
+      <path d="M84 250 C68 239 56 226 57 208 C58 192 69 179 82 179 C95 179 100 192 92 200 C86 206 77 201 81 194 C84 190 89 193 87 196"/>
+      <path d="M58 209 C46 197 42 181 47 165 C52 149 65 139 77 143 C89 147 89 160 80 164 C73 167 68 160 73 155 C76 152 80 155 78 158"/>
+      <path d="M48 167 C42 149 47 132 58 118 C69 103 84 97 95 104 C106 111 102 123 93 125 C86 127 82 120 87 116 C90 113 94 116 92 119"/>
+      <path d="M59 120 C58 101 66 84 79 72 C91 61 105 58 113 66 C122 75 116 85 108 85 C101 85 99 78 104 75 C107 73 110 76 108 79"/>
+      <path d="M81 76 C87 57 103 45 118 42 C124 41 128 40 130 36"/>
+      <path d="M94 259 C84 248 79 236 82 225 C85 215 94 212 101 218 C107 224 102 231 97 230 C93 229 94 225 97 224"/>
+      <path d="M69 183 C61 174 61 164 66 157 C71 150 79 152 81 158 C83 163 78 166 75 163"/>
+      <path d="M72 137 C66 126 69 116 76 111 C83 106 90 110 89 116 C88 121 83 122 81 118"/>
+      <path d="M91 96 C87 86 91 78 98 75 C105 73 109 78 106 83 C104 87 100 85 100 82"/>
+    </g>
+    <use href="#scrolls" transform="translate(260 0) scale(-1 1)"/>
+
+    <!-- Fine echo lines make the vines read as chased metal, not flat outlines. -->
+    <g stroke="url(#light)" stroke-width=".8" stroke-opacity=".88">
+      <path d="M84 250 C68 239 56 226 57 208 C58 192 69 179 82 179 C95 179 100 192 92 200"/>
+      <path d="M58 209 C46 197 42 181 47 165 C52 149 65 139 77 143 C89 147 89 160 80 164"/>
+      <path d="M48 167 C42 149 47 132 58 118 C69 103 84 97 95 104 C106 111 102 123 93 125"/>
+      <path d="M59 120 C58 101 66 84 79 72 C91 61 105 58 113 66 C122 75 116 85 108 85"/>
+      <path d="M94 259 C84 248 79 236 82 225 C85 215 94 212 101 218 C107 224 102 231 97 230"/>
+      <path d="M69 183 C61 174 61 164 66 157 C71 150 79 152 81 158"/>
+      <path d="M72 137 C66 126 69 116 76 111 C83 106 90 110 89 116"/>
+      <path d="M91 96 C87 86 91 78 98 75 C105 73 109 78 106 83"/>
+    </g>
+    <g stroke="url(#light)" stroke-width=".8" stroke-opacity=".88">
+      <path d="M84 250 C68 239 56 226 57 208 C58 192 69 179 82 179 C95 179 100 192 92 200"/>
+      <path d="M58 209 C46 197 42 181 47 165 C52 149 65 139 77 143 C89 147 89 160 80 164"/>
+      <path d="M48 167 C42 149 47 132 58 118 C69 103 84 97 95 104 C106 111 102 123 93 125"/>
+      <path d="M59 120 C58 101 66 84 79 72 C91 61 105 58 113 66 C122 75 116 85 108 85" transform="translate(260 0) scale(-1 1)"/>
+      <path d="M94 259 C84 248 79 236 82 225 C85 215 94 212 101 218 C107 224 102 231 97 230" transform="translate(260 0) scale(-1 1)"/>
+      <path d="M69 183 C61 174 61 164 66 157 C71 150 79 152 81 158" transform="translate(260 0) scale(-1 1)"/>
+      <path d="M72 137 C66 126 69 116 76 111 C83 106 90 110 89 116" transform="translate(260 0) scale(-1 1)"/>
+      <path d="M91 96 C87 86 91 78 98 75 C105 73 109 78 106 83" transform="translate(260 0) scale(-1 1)"/>
+    </g>
+
+    <!-- Flame-shaped leaves emerge from the scrolls, with a central vein. -->
+    <g fill="url(#gold)" stroke="#765323" stroke-width=".75">
+      <path d="M48 181 C33 174 29 159 36 147 C42 153 48 163 48 181Z"/>
+      <path d="M59 144 C44 134 43 119 52 107 C58 115 61 128 59 144Z"/>
+      <path d="M75 108 C63 95 66 81 77 72 C81 82 81 96 75 108Z"/>
+      <path d="M94 78 C88 64 95 52 108 48 C108 59 103 70 94 78Z"/>
+      <path d="M84 233 C70 229 63 218 65 206 C73 211 80 221 84 233Z"/>
+      <path d="M212 181 C227 174 231 159 224 147 C218 153 212 163 212 181Z"/>
+      <path d="M201 144 C216 134 217 119 208 107 C202 115 199 128 201 144Z"/>
+      <path d="M185 108 C197 95 194 81 183 72 C179 82 179 96 185 108Z"/>
+      <path d="M166 78 C172 64 165 52 152 48 C152 59 157 70 166 78Z"/>
+      <path d="M176 233 C190 229 197 218 195 206 C187 211 180 221 176 233Z"/>
+    </g>
+    <g fill="none" stroke="#fff0bd" stroke-width=".8" stroke-linecap="round">
+      <path d="M48 176 Q42 163 37 153 M59 139 Q54 126 53 114 M75 103 Q72 90 77 79 M94 74 Q95 62 104 53 M84 229 Q77 217 68 211"/>
+      <path d="M212 176 Q218 163 223 153 M201 139 Q206 126 207 114 M185 103 Q188 90 183 79 M166 74 Q165 62 156 53 M176 229 Q183 217 192 211"/>
+    </g>
+
+    <!-- Crown flame and hanging lotus bud, the crest's central axis. -->
+    <g fill="url(#gold)" stroke="#765323" stroke-width=".8" stroke-linejoin="round">
+      <path d="M130 14 C127 29 114 38 117 51 C119 59 126 63 130 68 C134 63 141 59 143 51 C146 38 133 29 130 14Z"/>
+      <path d="M130 27 C122 37 123 45 130 52 C137 45 138 37 130 27Z" fill="none" stroke="#fff0bd" stroke-width="1.1"/>
+      <path d="M130 284 C124 274 113 271 104 264 C104 279 114 289 130 300 C146 289 156 279 156 264 C147 271 136 274 130 284Z"/>
+      <path d="M130 286 C124 278 119 273 115 269 C115 282 122 291 130 296 C138 291 145 282 145 269 C141 273 136 278 130 286Z" fill="none" stroke="#fff0bd" stroke-width="1.1"/>
+      <path d="M130 298 C123 306 118 312 119 320 C120 329 126 336 130 343 C134 336 140 329 141 320 C142 312 137 306 130 298Z"/>
+      <path d="M130 304 C126 312 126 323 130 333 C134 323 134 312 130 304Z" fill="none" stroke="#fff0bd" stroke-width="1"/>
+    </g>
+    <g fill="none" stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round">
+      <path d="M119 49 C108 43 105 34 111 29 C117 24 123 30 120 35 C118 38 114 36 116 33"/>
+      <path d="M141 49 C152 43 155 34 149 29 C143 24 137 30 140 35 C142 38 146 36 144 33"/>
+      <path d="M104 264 C94 262 88 257 86 250 M156 264 C166 262 172 257 174 250"/>
+    </g>
+  </g>
+</svg>

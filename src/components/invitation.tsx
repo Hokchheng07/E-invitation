@@ -9,6 +9,7 @@ import { Rsvp } from "./rsvp";
 import { BottomBar } from "./bottom-bar";
 import { Gallery } from "./gallery";
 import { Timeline } from "./timeline";
+import { Countdown } from "./countdown";
 import { MapEmbed } from "./map";
 
 type Props = { guestName?: string; slug?: string; style?: InviteStyle; partyMax?: number };
@@ -58,6 +59,7 @@ export async function Invitation({ guestName, slug, style = "A", partyMax = 2 }:
             <p className="text-gold-soft">{wedding.dateKm}</p>
             <p className="font-serif text-sm text-muted">{wedding.dateEn} · {wedding.timeEn}</p>
             <p className="mt-2 text-cream/90">{venue.km}</p>
+            <Countdown dateISO={wedding.dateISO} />
             <p className="card mt-8 p-6 text-[15px] leading-loose text-cream/90">{wedding.invitationKm}<span className="mt-3 block font-serif text-sm italic text-muted">{wedding.invitationEn}</span></p>
           </section>
 

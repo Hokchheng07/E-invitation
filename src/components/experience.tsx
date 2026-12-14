@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Music, Pause } from "lucide-react";
-import { Corner, Monogram } from "./ornaments";
+import { Corner, Monogram, Crest } from "./ornaments";
 import { markViewed } from "@/app/actions";
 import { inviteWording, wedding, type InviteStyle } from "@/lib/wedding";
 
@@ -11,6 +11,9 @@ type Props = { guestName?: string; slug?: string; style: InviteStyle; hasMusic: 
 
 // Loading screen -> cover -> invitation. The loader and cover are in the server
 // HTML, so the guest's name paints before any JavaScript runs.
+// Short names for the crest, e.g. "ម៉េងឈុន" and "ដារីណា".
+const [groomShort, brideShort] = wedding.coupleShortKm.split(" & ");
+
 export function Experience({ guestName, slug, style, hasMusic, children }: Props) {
   const [loaded, setLoaded] = useState(false);
   const [opened, setOpened] = useState(false);
@@ -87,35 +90,39 @@ export function Experience({ guestName, slug, style, hasMusic, children }: Props
         <Corner className="absolute bottom-3 left-3 w-16 -scale-y-100 sm:w-24" />
         <Corner className="absolute right-3 bottom-3 w-16 -scale-100 sm:w-24" />
         <div className="relative flex h-full flex-col items-center justify-center px-6 text-center">
-          {guestName && (
-            // The guest's own name leads the cover, so each link feels written for one person.
-            <div className="mb-6 flex animate-fade-up flex-col items-center">
-              <p className="text-[15px] text-gold-soft [text-shadow:0_1px_8px_rgb(0_0_0/.6)]">ជូនចំពោះ</p>
-              <p className="gold-text mt-1 max-w-[20rem] font-display text-[1.7rem] leading-[1.9] text-balance drop-shadow-[0_2px_10px_rgba(0,0,0,.65)]">
-                {guestName}
-              </p>
-              <div className="mt-1 flex items-center gap-2 text-gold/80" aria-hidden>
-                <span className="h-px w-10 bg-gradient-to-r from-transparent to-gold/80" />
-                <span className="size-1.5 rotate-45 bg-gold/80" />
-                <span className="h-px w-10 bg-gradient-to-l from-transparent to-gold/80" />
+          {/* Laid out like the printed card: the couple's crest on top, the guest's name framed in the middle. */}
+          <h1 className="crest-in w-64">
+            <Crest>
+              <span className="gold-text font-display text-base leading-[1.7]">{groomShort}</span>
+              <span className="font-serif text-sm leading-none text-gold/90 italic">&amp;</span>
+              <span className="gold-text font-display text-base leading-[1.7]">{brideShort}</span>
+            </Crest>
+            <span className="sr-only">{wedding.groom.en} &amp; {wedding.bride.en}</span>
+          </h1>
+          <p className="gold-text mt-3 font-display text-[1.45rem] leading-[1.8] drop-shadow-[0_2px_10px_rgba(0,0,0,.6)]">សិរីមង្គលអាពាហ៍ពិពាហ៍</p>
+          <p className="mt-3 text-[15px] text-cream/90 [text-shadow:0_1px_8px_rgb(0_0_0/.6)]">{guestName ? "សូមគោរពអញ្ជើញ" : "សូមគោរពអញ្ជើញភ្ញៀវកិត្តិយស"}</p>
+
+          {/* Name plate: gold double frame with diamond ends, like the blank box on the card. */}
+          <div className="relative mt-3 w-full max-w-[19rem] animate-fade-up delay-1">
+            <span aria-hidden className="absolute top-1/2 -left-2 size-3 -translate-y-1/2 rotate-45 border border-gold bg-plum-deep" />
+            <span aria-hidden className="absolute top-1/2 -right-2 size-3 -translate-y-1/2 rotate-45 border border-gold bg-plum-deep" />
+            <div className="rounded-sm border border-gold/90 bg-plum-deep/55 p-1 backdrop-blur-sm">
+              <div className="flex min-h-16 items-center justify-center border border-gold/40 px-4 py-2">
+                {guestName ? (
+                  <p className="gold-text font-display text-[1.6rem] leading-[1.9] text-balance">{guestName}</p>
+                ) : (
+                  <p className="font-serif text-sm italic text-cream/80">Honoured guest</p>
+                )}
               </div>
             </div>
-          )}
-          <Monogram text={wedding.monogram} className={`float-slow drop-shadow-[0_4px_18px_rgba(0,0,0,.4)] ${guestName ? "w-16" : "w-24"}`} />
-          <p className="mt-4 font-display text-lg text-gold-soft">សិរីមង្គលអាពាហ៍ពិពាហ៍</p>
-          <h1 className="mt-3 font-display text-[1.9rem] leading-[1.7] text-cream [text-shadow:0_2px_14px_rgb(0_0_0/.55)] sm:text-4xl">
-            {wedding.groom.km}
-            <span className="block font-serif text-2xl text-gold">&amp;</span>
-            {wedding.bride.km}
-          </h1>
-          <p className="mt-2 font-serif text-xs tracking-[0.3em] text-cream/80 uppercase">
-            {wedding.groom.en} &amp; {wedding.bride.en}
-          </p>
-          <p className="mt-6 text-cream/95">{wedding.dateKm}</p>
-          <p className="text-sm text-cream/80">{wedding.venue.km}</p>
+          </div>
+
+          <p className="mt-6 text-cream/95 [text-shadow:0_1px_8px_rgb(0_0_0/.6)]">{wedding.dateKm} · {wedding.timeKm}</p>
+          <p className="text-sm text-cream/85 [text-shadow:0_1px_8px_rgb(0_0_0/.6)]">{wedding.venue.km}</p>
+          <p className="mt-1 font-serif text-xs italic text-gold-soft/90">{wedding.dateEn} at {wedding.timeEn}</p>
           <button
             onClick={open}
-            className="mt-10 rounded-full border border-gold/60 bg-gold px-8 py-3 font-semibold text-plum shadow-[0_8px_30px_rgba(216,180,106,.35)] transition hover:brightness-110 active:scale-[.98]"
+            className="mt-8 rounded-full border border-gold/60 bg-gold px-8 py-3 font-semibold text-plum shadow-[0_8px_30px_rgba(216,180,106,.35)] transition hover:brightness-110 active:scale-[.98]"
           >
             បើកលិខិតអញ្ជើញ
           </button>

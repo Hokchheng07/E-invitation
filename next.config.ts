@@ -18,6 +18,11 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/**": ["./public/photos/**/*", "./public/gift-qr.png", "./public/music.mp3", "./src/assets/fonts/**/*"],
   },
+  // Guest pages stay out of search engines through a response header, not a robots meta tag:
+  // some chat apps skip the link preview when the page itself says noindex/nofollow.
+  async headers() {
+    return [{ source: "/i/:slug*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
+  },
   images: {
     // Photos are already WebP from the photographer: re-encode to WebP only, at high quality.
     formats: ["image/webp"],
