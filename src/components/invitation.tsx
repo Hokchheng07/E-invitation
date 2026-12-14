@@ -8,6 +8,7 @@ import { Divider, Monogram, SectionTitle } from "./ornaments";
 import { Rsvp } from "./rsvp";
 import { BottomBar } from "./bottom-bar";
 import { Gallery } from "./gallery";
+import { Timeline } from "./timeline";
 import { MapEmbed } from "./map";
 
 type Props = { guestName?: string; slug?: string; style?: InviteStyle; partyMax?: number };
@@ -63,18 +64,7 @@ export async function Invitation({ guestName, slug, style = "A", partyMax = 2 }:
           {/* Schedule */}
           <section id="schedule" className="scroll-mt-16 pt-20">
             <SectionTitle km="កាលវិភាគពិធី" en="Event schedule" />
-            <ol className="relative space-y-4 border-l border-gold/30 pl-6">
-              {wedding.schedule.map((s) => (
-                <li key={s.time} className="relative">
-                  <span className="absolute top-5 -left-[31px] size-3 rounded-full border-2 border-gold bg-plum" />
-                  <div className="card p-4">
-                    <p className="inline-block rounded-full bg-gold/15 px-3 py-0.5 font-serif text-xs text-gold">{s.time}</p>
-                    <p className="mt-2 text-cream">{s.km}</p>
-                    <p className="font-serif text-sm italic text-muted">{s.en}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <Timeline steps={wedding.schedule} />
           </section>
 
           {/* Gallery */}
@@ -94,7 +84,7 @@ export async function Invitation({ guestName, slug, style = "A", partyMax = 2 }:
                 <p className="text-sm text-muted">{venue.addressKm} · {venue.addressEn}</p>
                 <p className="flex items-center gap-2 text-sm"><Clock className="size-4 text-gold" />Arrive by {venue.arriveBy}</p>
                 <a href={`tel:${venue.phone.replace(/\s/g, "")}`} className="flex items-center gap-2 text-sm"><Phone className="size-4 text-gold" />{venue.phone}</a>
-                <a href={`https://www.google.com/maps/search/?api=1&query=${venue.lat},${venue.lng}`} target="_blank" rel="noreferrer" className="mt-2 flex items-center justify-center gap-2 rounded-full bg-gold py-3 font-semibold text-plum">
+                <a href={venue.mapsUrl} target="_blank" rel="noreferrer" className="mt-2 flex items-center justify-center gap-2 rounded-full bg-gold py-3 font-semibold text-plum">
                   <ExternalLink className="size-4" /> Open in Google Maps
                 </a>
               </div>

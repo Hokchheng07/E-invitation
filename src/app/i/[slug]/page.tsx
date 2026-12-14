@@ -8,9 +8,10 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const guest = await getGuestBySlug(slug);
-  const title = guest
-    ? `${guest.display_name} — សូមគោរពអញ្ជើញ | ${wedding.coupleShortKm}`
-    : `${wedding.coupleShortKm} — លិខិតអញ្ជើញអាពាហ៍ពិពាហ៍`;
+  // Chat apps print og:title under the share image, so it reads as one line:
+  // the wedding and couple first, then the guest being invited.
+  const couple = `សិរីមង្គលអាពាហ៍ពិពាហ៍ ${wedding.groom.km} ❤️ ${wedding.bride.km}`;
+  const title = guest ? `${couple} | សូមគោរពអញ្ជើញ ${guest.display_name}` : couple;
   const description = `${wedding.dateKm} · ${wedding.venue.km} — ${wedding.dateEn}. ចុចដើម្បីបើកលិខិតអញ្ជើញ · Tap to open your invitation.`;
   return {
     title,

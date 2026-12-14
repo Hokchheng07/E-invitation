@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
   // Server code reads these files at request time (gallery list, photo sizes, QR and
   // music checks, share-image fonts). Vercel functions leave out public/ unless listed.
   outputFileTracingIncludes: {
-    "/**": ["./public/photos/**/*", "./public/gift-qr.png", "./public/music.mp3", "./src/assets/**/*"],
+    "/**": ["./public/photos/**/*", "./public/gift-qr.png", "./public/music.mp3", "./src/assets/fonts/**/*", "./src/assets/og-base.jpg"],
   },
   images: {
     // Photos are already WebP from the photographer: re-encode to WebP only, at high quality.

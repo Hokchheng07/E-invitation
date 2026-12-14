@@ -88,11 +88,20 @@ export function Experience({ guestName, slug, style, hasMusic, children }: Props
         <Corner className="absolute right-3 bottom-3 w-16 -scale-100 sm:w-24" />
         <div className="relative flex h-full flex-col items-center justify-center px-6 text-center">
           {guestName && (
-            <p className="mb-6 rounded-full border border-gold/40 bg-plum/50 px-5 py-1.5 text-sm text-gold-soft backdrop-blur">
-              ជូនចំពោះ <span className="font-semibold text-cream">{guestName}</span>
-            </p>
+            // The guest's own name leads the cover, so each link feels written for one person.
+            <div className="mb-6 flex animate-fade-up flex-col items-center">
+              <p className="text-[15px] text-gold-soft [text-shadow:0_1px_8px_rgb(0_0_0/.6)]">ជូនចំពោះ</p>
+              <p className="gold-text mt-1 max-w-[20rem] font-display text-[1.7rem] leading-[1.9] text-balance drop-shadow-[0_2px_10px_rgba(0,0,0,.65)]">
+                {guestName}
+              </p>
+              <div className="mt-1 flex items-center gap-2 text-gold/80" aria-hidden>
+                <span className="h-px w-10 bg-gradient-to-r from-transparent to-gold/80" />
+                <span className="size-1.5 rotate-45 bg-gold/80" />
+                <span className="h-px w-10 bg-gradient-to-l from-transparent to-gold/80" />
+              </div>
+            </div>
           )}
-          <Monogram text={wedding.monogram} className="float-slow w-24 drop-shadow-[0_4px_18px_rgba(0,0,0,.4)]" />
+          <Monogram text={wedding.monogram} className={`float-slow drop-shadow-[0_4px_18px_rgba(0,0,0,.4)] ${guestName ? "w-16" : "w-24"}`} />
           <p className="mt-4 font-display text-lg text-gold-soft">សិរីមង្គលអាពាហ៍ពិពាហ៍</p>
           <h1 className="mt-3 font-display text-[1.9rem] leading-[1.7] text-cream [text-shadow:0_2px_14px_rgb(0_0_0/.55)] sm:text-4xl">
             {wedding.groom.km}

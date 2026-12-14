@@ -1,37 +1,77 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { Photo } from "@/lib/assets";
 
-// Two-column masonry: every photo keeps its own shape, so landscape shots show whole.
-// Tapping a photo opens a full-screen viewer that swipes sideways with native scroll snap.
+// Photos are laid out in clean rows by shape: a landscape photo fills a row on its own,
+// portrait photos sit side by side in pairs. Every photo shows whole and every row lines up.
+// The first rows show at once; the rest open with "see all" to keep the page short.
+type Row = Photo[];
+const FIRST_ROWS = 6;
+
+function toRows(photos: Photo[]): Row[] {
+  const rows: Row[] = [];
+  const left = [...photos];
+  while (left.length) {
+    const p = left.shift()!;
+    if (p.width >= p.height) {
+      rows.push([p]);
+      continue;
+    }
+    const mate = left.findIndex((q) => q.width < q.height);
+    rows.push(mate === -1 ? [p] : [p, left.splice(mate, 1)[0]]);
+  }
+  return rows;
+}
+
 export function Gallery({ photos }: { photos: Photo[] }) {
+  const rows = useMemo(() => toRows(photos), [photos]);
+  const ordered = useMemo(() => rows.flat(), [rows]);
+  const [all, setAll] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
+  const shown = all ? rows : rows.slice(0, FIRST_ROWS);
+  let n = 0;
   return (
     <>
-      <div className="columns-2 gap-3">
-        {photos.map((p, n) => (
-          <button
-            key={p.src}
-            onClick={() => setOpen(n)}
-            className="group mb-3 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-gold/20 bg-plum-raised"
-            aria-label={`Open photo ${n + 1} of ${photos.length}`}
-          >
-            <Image
-              src={p.src}
-              alt={`Wedding photo ${n + 1}`}
-              width={p.width}
-              height={p.height}
-              quality={90}
-              sizes="(max-width: 640px) 50vw, 288px"
-              className="h-auto w-full transition duration-700 group-hover:scale-105"
-            />
-          </button>
+      <div className="flex flex-col gap-2.5">
+        {shown.map((row) => (
+          <div key={row[0].src} className={`flex gap-2.5 ${row.length === 1 && row[0].width < row[0].height ? "mx-auto w-2/3" : ""}`}>
+            {row.map((p) => {
+              const i = n++;
+              return (
+                <button
+                  key={p.src}
+                  onClick={() => setOpen(i)}
+                  style={{ flex: p.width / p.height }}
+                  className="group relative min-w-0 overflow-hidden rounded-xl bg-plum-raised ring-1 ring-gold/15"
+                  aria-label={`Open photo ${i + 1} of ${ordered.length}`}
+                >
+                  <Image
+                    src={p.src}
+                    alt={`Wedding photo ${i + 1}`}
+                    width={p.width}
+                    height={p.height}
+                    quality={90}
+                    sizes={row.length === 1 && p.width >= p.height ? "(max-width: 640px) 100vw, 576px" : "(max-width: 640px) 50vw, 288px"}
+                    className="h-auto w-full transition duration-700 ease-out group-hover:scale-[1.03]"
+                  />
+                </button>
+              );
+            })}
+          </div>
         ))}
       </div>
-      {open !== null && <Viewer photos={photos} start={open} onClose={() => setOpen(null)} />}
+      {!all && rows.length > FIRST_ROWS && (
+        <button
+          onClick={() => setAll(true)}
+          className="mx-auto mt-6 flex items-center gap-2 rounded-full border border-gold/40 px-6 py-2.5 text-sm text-gold transition hover:bg-gold/10"
+        >
+          មើលរូបភាពទាំងអស់ · See all {ordered.length} photos
+        </button>
+      )}
+      {open !== null && <Viewer photos={ordered} start={open} onClose={() => setOpen(null)} />}
     </>
   );
 }

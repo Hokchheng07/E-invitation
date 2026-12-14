@@ -19,7 +19,9 @@ export const wedding = {
     addressKm: "ក្រុងបាត់ដំបង ខេត្តបាត់ដំបង",
     addressEn: "Battambang City, Battambang Province",
     lat: 13.1083115,
-    lng: 103.1894271,
+    lng: 103.1989543,
+    // The couple's own Google Maps link: opens the named place, not just a pin.
+    mapsUrl: "https://maps.app.goo.gl/oUwdSaJL58zKWr4s8",
     phone: "+855 99 999 193",
     arriveBy: "5:00 PM",
   },
