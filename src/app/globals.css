@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --color-plum: #301c32;
+  --color-plum-deep: #22121f;
+  --color-plum-raised: #3d2640;
+  --color-gold: #d8b46a;
+  --color-gold-soft: #e9d29a;
+  --color-cream: #f7ecd9;
+  --color-muted: #b89bb5;
+  --color-sakura: #f4b6c8;
+
+  --font-display: var(--font-moul), serif;
+  --font-khmer: var(--font-noto-khmer), serif;
+  --font-serif: var(--font-lora), var(--font-noto-khmer), Georgia, serif;
+  --font-sans: var(--font-noto-khmer), system-ui, sans-serif;
+
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-plum);
+  color: var(--color-cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Quiet radial glow on the plum page */
+.plum-glow {
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgb(216 180 106 / 0.10), transparent 60%),
+    radial-gradient(900px 500px at 50% 110%, rgb(244 182 200 / 0.06), transparent 60%),
+    var(--color-plum);
+}
+
+.gold-text {
+  background: linear-gradient(180deg, #f3dfa8 0%, #d8b46a 55%, #b58d45 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(216 180 106 / 0.7), transparent);
+}
+
+.card {
+  background: rgb(61 38 64 / 0.72);
+  border: 1px solid rgb(216 180 106 / 0.28);
+  border-radius: 1.25rem;
+  backdrop-filter: blur(6px);
+}
+
+/* ---------- sakura petals ---------- */
+.petal-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 40; }
+.petal {
+  position: absolute;
+  top: -40px;
+  will-change: transform;
+  animation: petal-fall var(--dur) linear var(--delay) infinite;
+}
+.petal > svg { animation: petal-sway calc(var(--dur) / 3) ease-in-out var(--delay) infinite alternate; }
+@keyframes petal-fall {
+  0% { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: var(--op); }
+  92% { opacity: var(--op); }
+  100% { transform: translate3d(var(--drift), 108vh, 0) rotate(var(--spin)); opacity: 0; }
+}
+@keyframes petal-sway {
+  from { transform: translateX(-18px) rotateY(0deg); }
+  to { transform: translateX(18px) rotateY(160deg); }
+}
+
+/* ---------- loading screen ---------- */
+.loader { transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.6, 0, 0.2, 1), visibility 0s linear 0.9s; }
+.loader[data-done="true"] { opacity: 0; transform: translateY(-3vh) scale(1.02); visibility: hidden; }
+.draw-path { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 1.2s ease forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.loader-line { transform-origin: left; animation: grow 2.2s cubic-bezier(0.3, 0.6, 0.2, 1) 0.6s both; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.delay-1 { animation-delay: 0.35s; }
+.delay-2 { animation-delay: 0.6s; }
+.delay-3 { animation-delay: 0.9s; }
+
+.float-slow { animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .petal { animation-duration: calc(var(--dur) * 2.5); }
+  .petal > svg, .float-slow { animation: none; }
+  .draw-path { animation: none; stroke-dashoffset: 0; }
+  .loader-line { animation: none; }
+  [class*="animate-"] { animation: none !important; }
+  html { scroll-behavior: auto; }
+}
