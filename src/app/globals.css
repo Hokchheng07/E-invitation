@@ -127,3 +127,21 @@ body {
 }
 .crest-in { animation: crest-in 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 @media (prefers-reduced-motion: reduce) { .crest-in { animation: none; } }
+
+/* ---------- cover: plum card ---------- */
+.cover-paper {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 42%, rgb(216 180 106 / 0.13), transparent 70%),
+    linear-gradient(180deg, #3b2240 0%, var(--color-plum) 45%, var(--color-plum-deep) 100%);
+}
+/* Gold dots like the foil dots on the printed card, fading out behind the text. */
+.cover-dots {
+  background-image:
+    radial-gradient(circle, rgb(216 180 106 / 0.55) 1px, transparent 1.5px),
+    radial-gradient(circle, rgb(216 180 106 / 0.3) 0.8px, transparent 1.3px);
+  background-size: 26px 26px, 26px 26px;
+  background-position: 0 0, 13px 13px;
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 48%, transparent 45%, black 100%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 48%, transparent 45%, black 100%);
+  opacity: 0.6;
+}

@@ -72,16 +72,14 @@ export function SectionTitle({ km, en, eyebrow }: { km: string; en: string; eyeb
 }
 
 // Couple crest for the cover: gold leaf-and-scroll frame (public/crest.svg).
-// The names sit in the clear gap inside it.
+// The names sit in the clear gap between the inner scrolls (x 100-160, y 120-234 of the drawing).
 export function Crest({ className = "", children }: { className?: string; children?: React.ReactNode }) {
   return (
     <div className={`relative ${className}`}>
+      {/* Drawn at 260x360, shown 30% wider (338x360) so the names have room between the inner scrolls. */}
       {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG, no optimisation needed */}
-      <img src="/crest.svg" alt="" width={260} height={360} className="block h-auto w-full" />
-      {/* The clear gap between the inner scrolls (x 100-160, y 120-234 of the 260x360 drawing)). */}
-      <div className="absolute inset-x-[27%] top-[33%] bottom-[35%] flex flex-col items-center justify-center">
-        {children}
-      </div>
+      <img src="/crest.svg" alt="" width={338} height={360} className="block aspect-[338/360] h-auto w-full" />
+      <div className="absolute inset-x-[27%] top-[33%] bottom-[35%] flex flex-col items-center justify-center">{children}</div>
     </div>
   );
 }
