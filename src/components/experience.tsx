@@ -94,19 +94,13 @@ export function Experience({ guestName, slug, style, hasMusic, children }: Props
           <p className="gold-text mt-3 animate-fade-up font-display text-[1.45rem] leading-[1.8] delay-1">សិរីមង្គលអាពាហ៍ពិពាហ៍</p>
           <p className="mt-3 animate-fade-up text-[15px] text-cream/90 delay-2">{guestName ? "សូមគោរពអញ្ជើញ" : "សូមគោរពអញ្ជើញភ្ញៀវកិត្តិយស"}</p>
 
-          {/* Name plate: gold double frame with diamond ends, like the blank box on the card. */}
-          <div className="relative mt-3 w-full max-w-[19rem] animate-fade-up delay-2">
-            <span aria-hidden className="absolute top-1/2 -left-2 size-3 -translate-y-1/2 rotate-45 bg-gold" />
-            <span aria-hidden className="absolute top-1/2 -right-2 size-3 -translate-y-1/2 rotate-45 bg-gold" />
-            <div className="rounded-sm border border-gold/90 p-1">
-              <div className="flex min-h-16 items-center justify-center border border-gold/40 px-4 py-2">
-                {guestName ? (
-                  <p className="gold-text font-display text-[1.6rem] leading-[1.9] text-balance">{guestName}</p>
-                ) : (
-                  <p className="font-serif text-sm italic text-cream/80">Honoured guest</p>
-                )}
-              </div>
-            </div>
+          {/* The guest's name, on its own in the middle of the card. */}
+          <div className="mt-2 w-full max-w-[19rem] animate-fade-up delay-2">
+            {guestName ? (
+              <p className="gold-text font-display text-[1.6rem] leading-[1.9] text-balance">{guestName}</p>
+            ) : (
+              <p className="font-serif text-sm italic text-cream/80">Honoured guest</p>
+            )}
           </div>
 
           <p className="mt-6 text-cream/95">{wedding.dateKm} · {wedding.timeKm}</p>
