@@ -4,6 +4,16 @@ import { useEffect, useRef, useState } from "react";
 
 type Step = { time: string; km: string; en: string };
 
+const KHMER_DIGITS = "០១២៣៤៥៦៧៨៩";
+
+// "5:00 AM" -> ["៥:០០", "ព្រឹក"], "12:00 PM" -> ["១២:០០", "ថ្ងៃត្រង់"], "5:00 PM" -> ["៥:០០", "ល្ងាច"], as on the printed card.
+function khmerTime(time: string): [string, string] {
+  const [clock, period] = time.split(" ");
+  const digits = clock.replace(/\d/g, (d) => KHMER_DIGITS[Number(d)]);
+  const label = period === "AM" ? "ព្រឹក" : clock.startsWith("12") ? "ថ្ងៃត្រង់" : "ល្ងាច";
+  return [digits, label];
+}
+
 // Schedule as a timeline that fills with gold as the guest scrolls.
 // The rail grows towards the middle of the screen, each dot lights up as the line reaches it,
 // and the step nearest the middle is highlighted. With reduced motion, cards appear without moving.
@@ -64,7 +74,7 @@ export function Timeline({ steps }: { steps: Step[] }) {
         style={{ transform: `scaleY(${progress})` }}
       />
       {steps.map((s, i) => {
-        const [clock, period] = s.time.split(" ");
+        const [clock, period] = khmerTime(s.time);
         const lit = i <= reached;
         const current = i === reached;
         return (
@@ -75,7 +85,7 @@ export function Timeline({ steps }: { steps: Step[] }) {
           >
             <p className={`pt-3.5 text-right font-serif leading-none transition-colors duration-500 ${lit ? "text-gold" : "text-muted"}`}>
               <span className="text-lg tabular-nums">{clock}</span>
-              <span className="mt-1 block text-[10px] tracking-[0.2em]">{period}</span>
+              <span className="mt-1.5 block text-xs">{period}</span>
             </p>
             <span className="relative flex justify-center pt-4">
               <span
