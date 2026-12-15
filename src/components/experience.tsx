@@ -10,9 +10,6 @@ type Props = { guestName?: string; slug?: string; style: InviteStyle; hasMusic: 
 
 // Loading screen -> cover -> invitation. The loader and cover are in the server
 // HTML, so the guest's name paints before any JavaScript runs.
-// Short names for the crest, e.g. "ម៉េងឈុន" and "ដារីណា".
-const [groomShort, brideShort] = wedding.coupleShortKm.split(" & ");
-
 export function Experience({ guestName, slug, style, hasMusic, children }: Props) {
   const [loaded, setLoaded] = useState(false);
   const [opened, setOpened] = useState(false);
@@ -85,9 +82,10 @@ export function Experience({ guestName, slug, style, hasMusic, children }: Props
           {/* Laid out like the printed card: the couple's crest on top, the guest's name framed in the middle. */}
           <h1 className="crest-in w-[min(20.8rem,39svh)]">
             <Crest>
-              <span className="gold-text font-display text-[min(1.15rem,2.15svh)] leading-[1.7]">{groomShort}</span>
-              <span className="font-serif text-sm leading-none text-gold/90 italic">&amp;</span>
-              <span className="gold-text font-display text-[min(1.15rem,2.15svh)] leading-[1.7]">{brideShort}</span>
+              {/* Monogram of the couple's short names, e.g. "C&R". */}
+              <span className="gold-text font-serif text-[min(2.3rem,4.3svh)] leading-none font-semibold tracking-wide">
+                {wedding.monogram}
+              </span>
             </Crest>
             <span className="sr-only">{wedding.groom.en} &amp; {wedding.bride.en}</span>
           </h1>
