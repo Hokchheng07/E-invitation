@@ -6,6 +6,7 @@ import { Experience } from "./experience";
 import { Petals } from "./petals";
 import { Divider, Monogram, SectionTitle } from "./ornaments";
 import { Rsvp } from "./rsvp";
+import { GiftPanel } from "./gift-panel";
 import { BottomBar } from "./bottom-bar";
 import { Gallery } from "./gallery";
 import { Timeline } from "./timeline";
@@ -59,7 +60,7 @@ export async function Invitation({ guestName, slug, style = "A", partyMax = 2 }:
             <p className="font-serif text-sm text-muted">{wedding.dateEn} · {wedding.timeEn}</p>
             <p className="mt-2 text-cream/90">{venue.km}</p>
             <Countdown dateISO={wedding.dateISO} />
-            <p className="card mt-8 p-6 text-[15px] leading-loose text-cream/90">{wedding.invitationKm}<span className="mt-3 block font-serif text-sm italic text-muted">{wedding.invitationEn}</span></p>
+            <p className="card mt-8 p-6 text-[15px] leading-loose whitespace-pre-line text-cream/90">{wedding.invitationKm}<span className="mt-3 block font-serif text-sm italic text-muted">{wedding.invitationEn}</span></p>
           </section>
 
           {/* Schedule */}
@@ -95,7 +96,13 @@ export async function Invitation({ guestName, slug, style = "A", partyMax = 2 }:
           {/* RSVP */}
           <section id="rsvp" className="scroll-mt-16 pt-20">
             <SectionTitle km="ការឆ្លើយតប" en="Will you attend?" eyebrow="RSVP" />
-            <Rsvp slug={slug} guestName={guestName} partyMax={partyMax} hasQr={qr} />
+            <Rsvp slug={slug} guestName={guestName} partyMax={partyMax} />
+            {/* Gift KHQR, shown on the page right below the RSVP form. */}
+            <div id="gift" className="card mt-6 scroll-mt-16 p-6">
+              <p className="text-center font-display text-xl text-gold">ចងដៃ · Gift</p>
+              <p className="mt-2 mb-5 text-center text-sm text-cream/85">វត្តមានរបស់អ្នកគឺជាអំណោយដ៏មានតម្លៃបំផុត។<br /><span className="font-serif italic text-muted">Your presence is the greatest gift.</span></p>
+              <GiftPanel slug={slug} hasQr={qr} />
+            </div>
           </section>
 
           {/* Thank you */}
@@ -106,7 +113,7 @@ export async function Invitation({ guestName, slug, style = "A", partyMax = 2 }:
             <p className="gold-text mt-6 font-display text-lg leading-loose">{wedding.coupleShortKm}</p>
           </section>
         </main>
-        <BottomBar slug={slug} hasQr={qr} />
+        <BottomBar />
       </Experience>
     </div>
   );

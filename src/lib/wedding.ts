@@ -11,7 +11,7 @@ export const wedding = {
   timeKm: "ម៉ោង ៥:០០ ល្ងាច",
   coverPhoto: "/photos/cover.webp",
   invitationKm:
-    "ខ្ញុំបាទ និងភរិយា សូមគោរពអញ្ជើញ ចូលរួមជាភ្ញៀវកិត្តិយសក្នុងកម្មវិធីអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ ដែលនឹងប្រព្រឹត្តទៅនៅថ្ងៃទី៨ ខែមករា ឆ្នាំ២០២៧ នៅសាលមហោស្រពស្ទឹងសង្កែ (អាគារ B)។",
+    "ខ្ញុំបាទ និងភរិយា សូមគោរពអញ្ជើញ ឯកឧត្តម លោកជំទាវ បងប្អូនញាតិមិត្ត និង មិត្តភក្តិ ចូលរួមជាភ្ញៀវកិត្តិយសក្នុងកម្មវិធីអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ ដែលនឹងប្រព្រឹត្តទៅនៅថ្ងៃសុក្រ ទី៨ ខែមករា ឆ្នាំ២០២៧ ត្រូវនឹង ថ្ងៃ១កើត ខែបុស្ស ឆ្នាំមមី អដ្ឋស័ក ព.ស. ២៥៧០។\nនៅសាលមហោស្រពស្ទឹងសង្កែ (អាគារ B)។",
   invitationEn:
     "With joy in our hearts, we request the honour of your presence at our wedding celebration.",
   venue: {
@@ -33,7 +33,7 @@ export const wedding = {
     { time: "9:30 AM", km: "ពិធីកាត់សក់បង្កក់សិរី", en: "Hair-cutting ceremony" },
     { time: "11:00 AM", km: "ពិធីបង្វិលពពិល សំពះផ្ទឹម សែនចងដៃ បាចផ្កាស្លា", en: "Candle circling, knot-tying and blessing" },
     { time: "12:00 PM", km: "ភ្ញៀវកិត្តិយសពិសាអាហារថ្ងៃត្រង់", en: "Lunch for guests" },
-    { time: "6:30 PM", km: "ពិធីជប់លៀងអាហារពេលល្ងាច", en: "Wedding dinner reception" },
+    { time: "5:00 PM", km: "អញ្ជើញភ្ញៀវកិត្តិយសពិសាភោជនាហារ នៅសាលមហោស្រពស្ទឹងសង្កែ (អាគារ B) ខេត្តបាត់ដំបង", en: "Wedding dinner reception" },
   ],
   // Gift (ចងដៃ). Fill with the couple's own details; put their KHQR at /public/gift-qr.png.
   gift: {

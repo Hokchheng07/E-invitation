@@ -3,16 +3,10 @@
 import { useActionState, useState } from "react";
 import { Check, Minus, Plus, X } from "lucide-react";
 import { submitRsvp, type RsvpState } from "@/app/actions";
-import { Sheet } from "./sheet";
-import { GiftPanel } from "./gift-panel";
-
-export function Rsvp({ slug, guestName, partyMax, hasQr }: { slug?: string; guestName?: string; partyMax: number; hasQr: boolean }) {
+export function Rsvp({ slug, guestName, partyMax }: { slug?: string; guestName?: string; partyMax: number }) {
   const action = submitRsvp.bind(null, slug ?? "");
   const [state, formAction, pending] = useActionState<RsvpState, FormData>(action, { ok: false });
   const [party, setParty] = useState(1);
-  // "Can't attend" -> thank-you sheet with the gift KHQR (until the guest closes it).
-  const [dismissed, setDismissed] = useState<RsvpState | null>(null);
-  const declineOpen = state.ok && state.attending === false && dismissed !== state;
 
   if (!slug) {
     return <p className="card p-6 text-center text-cream/85">សូមបើកតំណភ្ជាប់ផ្ទាល់ខ្លួនរបស់អ្នក ដើម្បីឆ្លើយតប។<br /><span className="font-serif text-sm italic text-muted">Open your personal invitation link to reply.</span></p>;
@@ -20,7 +14,14 @@ export function Rsvp({ slug, guestName, partyMax, hasQr }: { slug?: string; gues
 
   return (
     <>
-      {state.ok && state.attending ? (
+      {state.ok && state.attending === false ? (
+        // "Can't attend": thank-you card; the gift KHQR sits right below the RSVP section.
+        <div className="card p-8 text-center">
+          <p className="font-display text-xl text-gold">អរគុណសម្រាប់ការឆ្លើយតប</p>
+          <p className="mt-2 text-cream/90">យើងខ្ញុំនឹកអ្នក! ប្រសិនបើចង់ផ្ញើចំណងដៃ អាចស្កេន QR ខាងក្រោម។</p>
+          <p className="font-serif text-sm italic text-muted">We&apos;ll miss you. If you&apos;d like to send a gift (ចងដៃ), you can scan below.</p>
+        </div>
+      ) : state.ok && state.attending ? (
         <div className="card p-8 text-center">
           <div className="mx-auto grid size-12 place-items-center rounded-full bg-gold text-plum"><Check /></div>
           <p className="mt-4 font-display text-xl text-gold">អរគុណ {guestName}!</p>
@@ -56,14 +57,6 @@ export function Rsvp({ slug, guestName, partyMax, hasQr }: { slug?: string; gues
         </form>
       )}
 
-      <Sheet open={declineOpen} onClose={() => setDismissed(state)} title="Thank you for replying">
-        <div className="text-center">
-          <p className="font-display text-xl text-gold">អរគុណសម្រាប់ការឆ្លើយតប</p>
-          <p className="mt-2 text-cream/90">យើងខ្ញុំនឹកអ្នក! ប្រសិនបើចង់ផ្ញើចំណងដៃ អាចស្កេន QR ខាងក្រោម។</p>
-          <p className="mb-5 font-serif text-sm italic text-muted">We&apos;ll miss you. If you&apos;d like to send a gift (ចងដៃ), you can scan below.</p>
-          <GiftPanel slug={slug} hasQr={hasQr} />
-        </div>
-      </Sheet>
     </>
   );
 }
