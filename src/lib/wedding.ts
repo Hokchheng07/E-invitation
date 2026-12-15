@@ -1,6 +1,6 @@
 // Wedding content for the first demo. Later this moves to the `wedding` table.
 export const wedding = {
-  monogram: "C&R",
+  monogram: "C&N",
   groom: { km: "លីម ម៉េងឈុន", en: "Lim Mengchhun", photo: "/photos/portraits/groom.webp" },
   bride: { km: "ឈឹម ដារីណា", en: "Darina Chhim", photo: "/photos/portraits/bride.webp" },
   coupleShortKm: "ម៉េងឈុន & ដារីណា",

@@ -41,8 +41,7 @@ export async function Invitation({ guestName, slug, style = "A", partyMax = 2 }:
         <main className="mx-auto max-w-xl px-5 pb-32">
           {/* Home */}
           <section id="home" className="scroll-mt-16 pt-12 text-center">
-            {guestName && <p className="text-gold-soft">{guestName} ត្រូវបានគោរពអញ្ជើញចូលរួម</p>}
-            <p className="mt-3 font-serif text-[11px] tracking-[0.4em] text-muted uppercase">The wedding of</p>
+            <p className="font-serif text-[11px] tracking-[0.4em] text-muted uppercase">The wedding of</p>
             <h2 className="gold-text mt-2 font-display text-3xl leading-[1.7]">សិរីមង្គលអាពាហ៍ពិពាហ៍</h2>
             <div className="mt-8 flex items-center justify-center gap-3">
               <Portrait src={wedding.groom.photo} alt={wedding.groom.km} />
@@ -54,7 +53,7 @@ export async function Invitation({ guestName, slug, style = "A", partyMax = 2 }:
               <span className="block font-serif text-2xl text-gold">&amp;</span>
               {wedding.bride.km}
             </h1>
-            <p className="mt-1 font-serif text-xs tracking-[0.3em] text-muted uppercase">{wedding.groom.en} &amp; {wedding.bride.en}</p>
+            <p className="mt-2 font-serif text-[13px] font-semibold tracking-[0.14em] text-gold-soft uppercase">{wedding.groom.en} &amp; {wedding.bride.en}</p>
             <Divider className="my-6" />
             <p className="text-gold-soft">{wedding.dateKm}</p>
             <p className="font-serif text-sm text-muted">{wedding.dateEn} · {wedding.timeEn}</p>

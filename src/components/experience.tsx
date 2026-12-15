@@ -82,7 +82,7 @@ export function Experience({ guestName, slug, style, hasMusic, children }: Props
           {/* Laid out like the printed card: the couple's crest on top, the guest's name framed in the middle. */}
           <h1 className="crest-in w-[min(20.8rem,39svh)]">
             <Crest>
-              {/* Monogram of the couple's short names, e.g. "C&R". */}
+              {/* Monogram of the couple's short names, e.g. "C&N". */}
               <span className="gold-text font-serif text-[min(2.3rem,4.3svh)] leading-none font-semibold tracking-wide">
                 {wedding.monogram}
               </span>

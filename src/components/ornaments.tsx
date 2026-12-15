@@ -3,7 +3,8 @@
 export function Monogram({ text, className = "", animate = false }: { text: string; className?: string; animate?: boolean }) {
   const draw = animate ? "draw-path" : "";
   return (
-    <svg viewBox="0 0 200 240" className={className} role="img" aria-label={text}>
+    <div className={`@container relative ${className}`} role="img" aria-label={text}>
+      <svg viewBox="0 0 200 240" className="block h-auto w-full" aria-hidden>
       <defs>
         <linearGradient id="mg-gold" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#f3dfa8" />
@@ -26,10 +27,12 @@ export function Monogram({ text, className = "", animate = false }: { text: stri
         <path className={draw} strokeWidth="1.6" d="M100 8 C104 0 108 -2 110 2" />
         <circle cx="100" cy="222" r="2.5" fill="url(#mg-gold)" stroke="none" />
       </g>
-      <text x="100" y="124" textAnchor="middle" fontFamily="var(--font-lora), Georgia, serif" fontSize="34" fontWeight="600" fill="url(#mg-gold)">
+      </svg>
+      {/* Letters are HTML, not SVG text: iPhone Safari left the gradient-filled SVG text blank. */}
+      <span className="gold-text absolute inset-x-0 top-[51.7%] -translate-y-1/2 text-center font-serif text-[17cqw] leading-none font-semibold">
         {text}
-      </text>
-    </svg>
+      </span>
+    </div>
   );
 }
 
