@@ -23,6 +23,17 @@ function sign(value: string) {
   return createHmac("sha256", secret()).update(value).digest("base64url");
 }
 
+// Secret key in the Google Sheets link. It is derived from SESSION_SECRET, so changing that
+// secret also turns off any old sheet link.
+export function sheetKey() {
+  return sign("guest-sheet-v1").slice(0, 32);
+}
+export function sheetKeyMatches(input: string) {
+  const a = Buffer.from(input);
+  const b = Buffer.from(sheetKey());
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
 export function passcodeMatches(input: string) {
   const expected = required("DASHBOARD_PASSCODE", "demo1234");
   const a = Buffer.from(input);

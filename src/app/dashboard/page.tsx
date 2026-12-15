@@ -1,9 +1,11 @@
-import { requireCouple } from "@/lib/auth";
+import Link from "next/link";
+import { requireCouple, sheetKey } from "@/lib/auth";
 import { listGuestsWithStatus, storageMode } from "@/lib/guests";
 import { siteUrl, wedding } from "@/lib/wedding";
 import { logout } from "@/app/actions";
 import { AddGuest } from "./add-guest";
 import { GuestList } from "./guest-list";
+import { SheetLink } from "./sheet-link";
 
 export const metadata = { title: "Dashboard", robots: { index: false } };
 
@@ -25,7 +27,10 @@ export default async function Dashboard() {
             <h1 className="font-display text-2xl text-gold">{wedding.coupleShortKm}</h1>
             <p className="text-sm text-muted">Guest links · {wedding.dateEn}</p>
           </div>
-          <form action={logout}><button className="rounded-full border border-gold/40 px-4 py-2 text-sm text-gold">Sign out</button></form>
+          <div className="flex gap-2">
+            <Link href="/dashboard/content" className="rounded-full bg-gold px-4 py-2 text-sm font-semibold text-plum">Edit invitation</Link>
+            <form action={logout}><button className="rounded-full border border-gold/40 px-4 py-2 text-sm text-gold">Sign out</button></form>
+          </div>
         </header>
 
         {storageMode() === "local-file" && (
@@ -51,6 +56,7 @@ export default async function Dashboard() {
 
         <AddGuest siteUrl={siteUrl} />
         <GuestList guests={guests} siteUrl={siteUrl} />
+        <SheetLink url={`${siteUrl}/api/sheet/${sheetKey()}`} />
       </div>
     </main>
   );

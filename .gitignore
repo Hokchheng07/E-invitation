@@ -43,3 +43,6 @@ next-env.d.ts
 
 # demo guest store
 .data/
+
+# Pictures uploaded from the dashboard during local testing (CONTENT_STORE=local)
+/public/uploads/

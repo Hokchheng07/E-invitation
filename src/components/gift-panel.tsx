@@ -4,18 +4,18 @@ import Image from "next/image";
 import { useState, useTransition } from "react";
 import { Check, Copy, Download } from "lucide-react";
 import { reportGift } from "@/app/actions";
-import { wedding } from "@/lib/wedding";
+import type { Gift } from "@/lib/site-content";
 
-export function GiftPanel({ slug, hasQr }: { slug?: string; hasQr: boolean }) {
+export function GiftPanel({ slug, gift }: { slug?: string; gift: Gift }) {
   const [copied, setCopied] = useState(false);
   const [reported, setReported] = useState(false);
   const [pending, start] = useTransition();
-  const { bank, holder, account } = wedding.gift;
+  const { bank, holder, account, qr } = gift;
   return (
     <div className="text-center">
       <div className="mx-auto w-56 rounded-2xl bg-white p-3 shadow-lg">
-        {hasQr ? (
-          <Image src="/gift-qr.png" alt="KHQR code for the wedding gift" width={440} height={617} className="h-auto w-full" />
+        {qr ? (
+          <Image src={qr.src} alt="KHQR code for the wedding gift" width={qr.width} height={qr.height} className="h-auto w-full" />
         ) : (
           <div className="grid aspect-square place-items-center rounded-xl border-2 border-dashed border-plum/30 p-4 text-sm text-plum">
             KHQR goes here
@@ -40,8 +40,8 @@ export function GiftPanel({ slug, hasQr }: { slug?: string; hasQr: boolean }) {
         </button>
       </div>
       <div className="mt-5 flex justify-center gap-2">
-        {hasQr && (
-          <a href="/gift-qr.png" download="wedding-gift-khqr.png" className="inline-flex items-center gap-2 rounded-full border border-gold/40 px-4 py-2 text-sm text-gold">
+        {qr && (
+          <a href={qr.src} download="wedding-gift-khqr.png" className="inline-flex items-center gap-2 rounded-full border border-gold/40 px-4 py-2 text-sm text-gold">
             <Download className="size-4" /> រក្សាទុក QR
           </a>
         )}

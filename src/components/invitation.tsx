@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { Clock, ExternalLink, MapPin, Phone } from "lucide-react";
 import { wedding, type InviteStyle } from "@/lib/wedding";
-import { galleryPhotos, hasGiftQr, hasMusic } from "@/lib/assets";
+import { hasMusic } from "@/lib/assets";
+import { getSiteContent } from "@/lib/site-content";
 import { Experience } from "./experience";
 import { Petals } from "./petals";
 import { Divider, Monogram, SectionTitle } from "./ornaments";
@@ -24,8 +25,8 @@ const nav = [
 ] as const;
 
 export async function Invitation({ guestName, slug, style = "A", partyMax = 2 }: Props) {
-  const qr = hasGiftQr();
-  const photos = await galleryPhotos([wedding.coverPhoto, wedding.groom.photo, wedding.bride.photo]);
+  // Portraits, gallery and gift details can be changed from the dashboard.
+  const content = await getSiteContent();
   const { venue } = wedding;
   return (
     <div className="plum-glow">
@@ -45,9 +46,9 @@ export async function Invitation({ guestName, slug, style = "A", partyMax = 2 }:
             <p className="font-serif text-[11px] tracking-[0.4em] text-muted uppercase">The wedding of</p>
             <h2 className="gold-text mt-2 font-display text-3xl leading-[1.7]">សិរីមង្គលអាពាហ៍ពិពាហ៍</h2>
             <div className="mt-8 flex items-center justify-center gap-3">
-              <Portrait src={wedding.groom.photo} alt={wedding.groom.km} />
+              <Portrait src={content.groomPhoto.src} alt={wedding.groom.km} />
               <Monogram text={wedding.monogram} className="w-20 shrink-0" />
-              <Portrait src={wedding.bride.photo} alt={wedding.bride.km} />
+              <Portrait src={content.bridePhoto.src} alt={wedding.bride.km} />
             </div>
             <h1 className="mt-8 font-display text-[1.75rem] leading-[1.8] text-cream">
               {wedding.groom.km}
@@ -72,7 +73,7 @@ export async function Invitation({ guestName, slug, style = "A", partyMax = 2 }:
           {/* Gallery */}
           <section id="gallery" className="scroll-mt-16 pt-20">
             <SectionTitle km="រូបថតអនុស្សាវរីយ៍" en="Our gallery" eyebrow="Memories together" />
-            <Gallery photos={photos} />
+            <Gallery photos={content.gallery} />
           </section>
 
           {/* Venue */}
@@ -101,7 +102,7 @@ export async function Invitation({ guestName, slug, style = "A", partyMax = 2 }:
             <div id="gift" className="card mt-6 scroll-mt-16 p-6">
               <p className="text-center font-display text-xl text-gold">ចងដៃ · Gift</p>
               <p className="mt-2 mb-5 text-center text-sm text-cream/85">វត្តមានរបស់អ្នកគឺជាអំណោយដ៏មានតម្លៃបំផុត។<br /><span className="font-serif italic text-muted">Your presence is the greatest gift.</span></p>
-              <GiftPanel slug={slug} hasQr={qr} />
+              <GiftPanel slug={slug} gift={content.gift} />
             </div>
           </section>
 

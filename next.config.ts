@@ -27,6 +27,13 @@ const nextConfig: NextConfig = {
     // Photos are already WebP from the photographer: re-encode to WebP only, at high quality.
     formats: ["image/webp"],
     qualities: [75, 90],
+    // Portraits, gallery photos and the QR uploaded from the dashboard live in Supabase Storage.
+    remotePatterns: [{ protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" }],
+  },
+  experimental: {
+    // Dashboard uploads go through Server Actions. The browser shrinks photos first, so this is headroom;
+    // Vercel itself refuses request bodies over 4.5 MB.
+    serverActions: { bodySizeLimit: "4mb" },
   },
 };
 

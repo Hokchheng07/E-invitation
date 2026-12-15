@@ -14,7 +14,7 @@ export type Photo = { src: string; width: number; height: number };
 
 // Width and height let the gallery keep each photo's own shape without layout shift.
 const sizeCache = new Map<string, Photo>();
-async function withSize(src: string): Promise<Photo> {
+export async function photoSize(src: string): Promise<Photo> {
   const hit = sizeCache.get(src);
   if (hit) return hit;
   const sharp = (await import("sharp")).default;
@@ -36,5 +36,5 @@ export async function galleryPhotos(fallback: string[]): Promise<Photo[]> {
       .sort()
       .map((f) => `/photos/gallery/${f}`);
   } catch {}
-  return Promise.all((files.length ? files : fallback).map(withSize));
+  return Promise.all((files.length ? files : fallback).map(photoSize));
 }
