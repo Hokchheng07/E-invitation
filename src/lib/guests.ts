@@ -4,12 +4,13 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { randomBytes, randomUUID } from "node:crypto";
 import type { InviteStyle } from "./wedding";
+import type { Side } from "./sides";
 
 export type Guest = {
   id: string;
   slug: string;
   display_name: string;
-  side: "bride" | "groom" | "both";
+  side: Side;
   invite_style: InviteStyle;
   party_max: number;
   created_at: string;

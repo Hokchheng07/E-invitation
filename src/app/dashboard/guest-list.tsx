@@ -4,6 +4,7 @@ import { useMemo, useState, useTransition } from "react";
 import { Copy, Check, Send, Trash2 } from "lucide-react";
 import type { GuestWithStatus } from "@/lib/guests";
 import { removeGuest } from "@/app/actions";
+import { sideLabels } from "@/lib/sides";
 import { telegramLink } from "./share";
 
 function Status({ g }: { g: GuestWithStatus }) {
@@ -35,7 +36,7 @@ export function GuestList({ guests, siteUrl }: { guests: GuestWithStatus[]; site
               <li key={g.id} className="flex flex-wrap items-center gap-3 py-3">
                 <div className="min-w-0 flex-1">
                   <p className="flex flex-wrap items-center gap-2 text-cream">{g.display_name} <Status g={g} />{g.gift && <span className="rounded-full bg-gold/15 px-2 py-0.5 text-xs text-gold">Gift reported</span>}</p>
-                  <p className="truncate font-serif text-xs text-muted">/i/{g.slug} · {g.side} · style {g.invite_style}</p>
+                  <p className="truncate font-serif text-xs text-muted">/i/{g.slug} · {sideLabels[g.side]} · style {g.invite_style}</p>
                   {g.last_message && <p className="mt-1 text-sm text-cream/80 italic">“{g.last_message}”</p>}
                 </div>
                 <div className="flex gap-1.5">

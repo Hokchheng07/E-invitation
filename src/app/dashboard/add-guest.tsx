@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import { Check, Copy, Send, Share2 } from "lucide-react";
 import { addGuest, type AddGuestState } from "@/app/actions";
+import { sideLabels } from "@/lib/sides";
 import { inviteMessage, telegramLink } from "./share";
 
 export function AddGuest({ siteUrl }: { siteUrl: string }) {
@@ -33,11 +34,9 @@ export function AddGuest({ siteUrl }: { siteUrl: string }) {
           <input name="link_name" maxLength={32} placeholder="pou-pov" className={field} />
         </label>
         <label className="sm:col-span-2">
-          <span className="mb-1 block text-xs text-muted">Side</span>
+          <span className="mb-1 block text-xs text-muted">Group</span>
           <select name="side" className={field} defaultValue="both">
-            <option value="both">Both</option>
-            <option value="groom">Groom&apos;s side</option>
-            <option value="bride">Bride&apos;s side</option>
+            {Object.entries(sideLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
         </label>
         <label className="sm:col-span-2">

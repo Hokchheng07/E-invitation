@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { addEvent, createGuest, deleteGuest, getGuestBySlug, type Guest } from "@/lib/guests";
 import { endSession, isSignedIn, passcodeMatches, startSession } from "@/lib/auth";
+import { isSide } from "@/lib/sides";
 import type { InviteStyle } from "@/lib/wedding";
 
 // ---------- guest-facing ----------
@@ -52,16 +53,23 @@ export async function addGuest(_prev: AddGuestState, form: FormData): Promise<Ad
   const display_name = String(form.get("display_name") ?? "").trim();
   if (!display_name) return { ok: false, error: "Type the guest's name." };
   if (display_name.length > 60) return { ok: false, error: "Name is too long." };
-  const side = (["bride", "groom", "both"].includes(String(form.get("side"))) ? form.get("side") : "both") as Guest["side"];
+  const picked = form.get("side");
+  const side = isSide(picked) ? picked : "both";
   const invite_style = (["A", "B", "C"].includes(String(form.get("invite_style"))) ? form.get("invite_style") : "A") as InviteStyle;
   const party_max = Math.min(Math.max(Number(form.get("party_max") ?? 2) || 2, 1), 20);
-  const guest = await createGuest({
-    display_name,
-    link_name: String(form.get("link_name") ?? "").trim() || undefined,
-    side,
-    invite_style,
-    party_max,
-  });
+  let guest: Guest;
+  try {
+    guest = await createGuest({
+      display_name,
+      link_name: String(form.get("link_name") ?? "").trim() || undefined,
+      side,
+      invite_style,
+      party_max,
+    });
+  } catch (e) {
+    console.error("addGuest failed:", e);
+    return { ok: false, error: "The guest was not saved. Please try again." };
+  }
   revalidatePath("/dashboard");
   return { ok: true, guest };
 }

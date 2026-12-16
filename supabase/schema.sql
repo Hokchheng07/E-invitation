@@ -3,7 +3,7 @@ create table if not exists public.guests (
   id uuid primary key,
   slug text not null unique,
   display_name text not null,
-  side text not null default 'both' check (side in ('bride','groom','both')),
+  side text not null default 'both' check (side in ('bride','groom','both','family','friend')),
   invite_style text not null default 'A' check (invite_style in ('A','B','C')),
   party_max int not null default 2,
   created_at timestamptz not null default now()
