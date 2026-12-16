@@ -19,8 +19,9 @@ export const wedding = {
     en: "Stung Sangke Theater (Building B)",
     addressKm: "ក្រុងបាត់ដំបង ខេត្តបាត់ដំបង",
     addressEn: "Battambang City, Battambang Province",
-    lat: 13.1083115,
-    lng: 103.1989543,
+    // Pin at the entrance on Street 501, not the middle of the building.
+    lat: 13.107809,
+    lng: 103.198841,
     // The couple's own Google Maps link: opens the named place, not just a pin.
     mapsUrl: "https://maps.app.goo.gl/oUwdSaJL58zKWr4s8",
     phone: "+855 99 999 193",
