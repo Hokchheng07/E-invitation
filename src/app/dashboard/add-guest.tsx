@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import { Check, Copy, Send, Share2 } from "lucide-react";
 import { addGuest, type AddGuestState } from "@/app/actions";
-import { sideLabels } from "@/lib/sides";
+import { groupLabels, sideLabels } from "@/lib/sides";
 import { inviteMessage, telegramLink } from "./share";
 
 export function AddGuest({ siteUrl }: { siteUrl: string }) {
@@ -33,13 +33,20 @@ export function AddGuest({ siteUrl }: { siteUrl: string }) {
           <span className="mb-1 block text-xs text-muted">Name in the link (optional, Latin letters)</span>
           <input name="link_name" maxLength={32} placeholder="pou-pov" className={field} />
         </label>
-        <label className="sm:col-span-2">
-          <span className="mb-1 block text-xs text-muted">Group</span>
+        <label className="sm:col-span-3">
+          <span className="mb-1 block text-xs text-muted">Side</span>
           <select name="side" className={field} defaultValue="both">
             {Object.entries(sideLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
         </label>
-        <label className="sm:col-span-2">
+        <label className="sm:col-span-3">
+          <span className="mb-1 block text-xs text-muted">Group</span>
+          <select name="guest_group" required className={field} defaultValue="">
+            <option value="" disabled>Choose a group</option>
+            {Object.entries(groupLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </label>
+        <label className="sm:col-span-3">
           <span className="mb-1 block text-xs text-muted">Greeting style</span>
           <select name="invite_style" className={field} defaultValue="A">
             <option value="A">A · សូមគោរពអញ្ជើញ (formal)</option>
@@ -51,7 +58,7 @@ export function AddGuest({ siteUrl }: { siteUrl: string }) {
           <span className="mb-1 block text-xs text-muted">Max people</span>
           <input name="party_max" type="number" min={1} max={20} defaultValue={2} className={field} />
         </label>
-        <div className="flex items-end sm:col-span-1">
+        <div className="flex items-end sm:col-span-2">
           <button disabled={pending} className="w-full rounded-xl bg-gold py-2.5 font-semibold text-plum disabled:opacity-60">{pending ? "…" : "Create link"}</button>
         </div>
       </form>

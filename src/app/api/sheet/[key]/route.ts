@@ -1,6 +1,6 @@
 import { sheetKeyMatches } from "@/lib/auth";
 import { listGuestsWithStatus } from "@/lib/guests";
-import { sideLabels } from "@/lib/sides";
+import { groupLabels, sideLabels } from "@/lib/sides";
 import { siteUrl } from "@/lib/wedding";
 
 // Guest list as CSV for Google Sheets: =IMPORTDATA("<this URL>") in a sheet shows every guest
@@ -12,10 +12,11 @@ export async function GET(_req: Request, { params }: { params: Promise<{ key: st
 
   const guests = await listGuestsWithStatus();
   const rows = [
-    ["Name", "Group", "Max people", "Opened", "RSVP", "People coming", "Gift sent", "Message", "Invitation link", "Added"],
+    ["Name", "Side", "Group", "Max people", "Opened", "RSVP", "People coming", "Gift sent", "Message", "Invitation link", "Added"],
     ...guests.map((g) => [
       g.display_name,
       sideLabels[g.side],
+      groupLabels[g.guest_group],
       g.party_max,
       g.viewed ? "Yes" : "No",
       g.rsvp === "yes" ? "Coming" : g.rsvp === "no" ? "Not coming" : "No reply",

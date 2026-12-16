@@ -36,6 +36,8 @@ export const wedding = {
     { time: "12:00 PM", km: "ភ្ញៀវកិត្តិយសពិសាអាហារថ្ងៃត្រង់", en: "Lunch for guests" },
     { time: "5:00 PM", km: "អញ្ជើញភ្ញៀវកិត្តិយសពិសាភោជនាហារ នៅសាលមហោស្រពស្ទឹងសង្កែ (អាគារ B) ខេត្តបាត់ដំបង", en: "Wedding dinner reception" },
   ],
+  // Plays from YouTube when a guest taps the music button. If public/music.mp3 exists, that plays instead.
+  song: { youtubeId: "XKNgycbj1qo", title: "ថ្ងៃដែលរង់ចាំ · ថុល សុភិទិ" },
   // Gift (ចងដៃ). Fill with the couple's own details; put their KHQR at /public/gift-qr.png.
   gift: {
     bank: process.env.NEXT_PUBLIC_GIFT_BANK || "ACLEDA Bank",

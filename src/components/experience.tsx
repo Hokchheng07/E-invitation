@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Music, Pause } from "lucide-react";
 import { Corner, Monogram, Crest } from "./ornaments";
+import { SongPlayer } from "./song-player";
 import { markViewed } from "@/app/actions";
 import { inviteWording, wedding, type InviteStyle } from "@/lib/wedding";
 
@@ -116,6 +117,8 @@ export function Experience({ guestName, slug, style, hasMusic, children }: Props
 
       {/* 3. Invitation */}
       <div className={opened ? "" : "invisible"} aria-hidden={!opened}>{children}</div>
+
+      {opened && !hasMusic && <SongPlayer {...wedding.song} />}
 
       {hasMusic && (
         <>

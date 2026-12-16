@@ -4,13 +4,14 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { randomBytes, randomUUID } from "node:crypto";
 import type { InviteStyle } from "./wedding";
-import type { Side } from "./sides";
+import type { Group, Side } from "./sides";
 
 export type Guest = {
   id: string;
   slug: string;
   display_name: string;
   side: Side;
+  guest_group: Group;
   invite_style: InviteStyle;
   party_max: number;
   created_at: string;
@@ -94,7 +95,8 @@ export async function getGuestBySlug(slug: string): Promise<Guest | null> {
 export async function createGuest(input: {
   display_name: string;
   link_name?: string;
-  side: Guest["side"];
+  side: Side;
+  guest_group: Group;
   invite_style: InviteStyle;
   party_max: number;
 }): Promise<Guest> {
@@ -103,6 +105,7 @@ export async function createGuest(input: {
     slug: `${slugBase(input.display_name, input.link_name)}-${suffix()}`,
     display_name: input.display_name.trim(),
     side: input.side,
+    guest_group: input.guest_group,
     invite_style: input.invite_style,
     party_max: input.party_max,
     created_at: new Date().toISOString(),
