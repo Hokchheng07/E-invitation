@@ -48,7 +48,7 @@ export function GiftPanel({ slug, gift }: { slug?: string; gift: Gift }) {
         {slug && (
           <button
             disabled={pending || reported}
-            onClick={() => start(async () => { await reportGift(slug); setReported(true); })}
+            onClick={() => start(async () => { try { await reportGift(slug); setReported(true); } catch { /* not saved: the button stays, so the guest can tap again */ } })}
             className="rounded-full bg-gold px-4 py-2 text-sm font-semibold text-plum disabled:opacity-60"
           >
             {reported ? "អរគុណ · Thank you" : "បានផ្ញើរួច · Already sent"}

@@ -1,9 +1,9 @@
 "use client";
 
 import { useMemo, useState, useTransition } from "react";
-import { Copy, Check, Send, Trash2 } from "lucide-react";
+import { Copy, Check, Send, Trash2, Undo2 } from "lucide-react";
 import type { GuestWithStatus } from "@/lib/guests";
-import { removeGuest } from "@/app/actions";
+import { removeGuest, undeleteGuest } from "@/app/actions";
 import { groupLabels, sideLabels } from "@/lib/sides";
 import { telegramLink } from "./share";
 
@@ -14,10 +14,18 @@ function Status({ g }: { g: GuestWithStatus }) {
   return <span className="rounded-full bg-white/5 px-2 py-0.5 text-xs text-muted">Sent</span>;
 }
 
-export function GuestList({ guests, siteUrl }: { guests: GuestWithStatus[]; siteUrl: string }) {
+export function GuestList({ guests, deleted, siteUrl }: { guests: GuestWithStatus[]; deleted: GuestWithStatus[]; siteUrl: string }) {
   const [q, setQ] = useState("");
   const [copied, setCopied] = useState<string | null>(null);
+  const [error, setError] = useState("");
   const [, start] = useTransition();
+  const change = (run: () => Promise<{ error?: string }>) => start(async () => {
+    try {
+      setError((await run()).error ?? "");
+    } catch {
+      setError("No connection. Nothing was changed. Please try again.");
+    }
+  });
   const shown = useMemo(() => guests.filter((g) => g.display_name.toLowerCase().includes(q.toLowerCase()) || g.slug.includes(q.toLowerCase())), [guests, q]);
 
   return (
@@ -26,6 +34,7 @@ export function GuestList({ guests, siteUrl }: { guests: GuestWithStatus[]; site
         <h2 className="font-display text-lg text-gold">បញ្ជីភ្ញៀវ · Guests</h2>
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" className="rounded-full border border-gold/30 bg-plum-deep/70 px-4 py-2 text-sm text-cream focus:outline-none" />
       </div>
+      {error && <p role="alert" className="mt-3 text-sm text-sakura">{error}</p>}
       {shown.length === 0 ? (
         <p className="mt-6 text-center text-sm text-muted">No guests yet. Add the first one above.</p>
       ) : (
@@ -44,12 +53,25 @@ export function GuestList({ guests, siteUrl }: { guests: GuestWithStatus[]; site
                     {copied === g.id ? <Check className="size-4" /> : <Copy className="size-4" />}
                   </button>
                   <a href={telegramLink(g.display_name, url)} target="_blank" rel="noreferrer" className="rounded-full border border-gold/30 p-2 text-gold" aria-label={`Send ${g.display_name} on Telegram`}><Send className="size-4" /></a>
-                  <button onClick={() => confirm(`Delete ${g.display_name}?`) && start(() => removeGuest(g.id))} className="rounded-full border border-sakura/30 p-2 text-sakura" aria-label={`Delete ${g.display_name}`}><Trash2 className="size-4" /></button>
+                  <button onClick={() => confirm(`Delete ${g.display_name}? Their link will stop showing their name. You can restore them later from "Deleted guests".`) && change(() => removeGuest(g.id))} className="rounded-full border border-sakura/30 p-2 text-sakura" aria-label={`Delete ${g.display_name}`}><Trash2 className="size-4" /></button>
                 </div>
               </li>
             );
           })}
         </ul>
+      )}
+      {deleted.length > 0 && (
+        <details className="mt-4 border-t border-gold/10 pt-4">
+          <summary className="cursor-pointer text-sm text-muted">Deleted guests ({deleted.length})</summary>
+          <ul className="mt-2 divide-y divide-gold/10">
+            {deleted.map((g) => (
+              <li key={g.id} className="flex items-center gap-3 py-2">
+                <p className="flex min-w-0 flex-1 flex-wrap items-center gap-2 text-sm text-cream/80">{g.display_name} <Status g={g} /></p>
+                <button onClick={() => change(() => undeleteGuest(g.id))} className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 px-3 py-1.5 text-sm text-gold"><Undo2 className="size-4" /> Restore</button>
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
     </section>
   );

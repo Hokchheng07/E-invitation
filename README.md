@@ -26,6 +26,14 @@ Without Supabase keys, guests are saved to `.data/guests.json` so the demo works
    Add the same two in Vercel's environment variables. The secret key is used only on the server;
    tables have RLS on with no public policies, so the publishable key alone cannot read guest lists.
 
+## Backups
+
+- Deleting a guest only hides them; restore them from "Deleted guests" on the dashboard.
+- Vercel calls `/api/backup` every day (`vercel.json`, about 1 AM in Cambodia). It saves all guests and replies
+  as one file per day in the private Supabase Storage bucket `guest-backups`. It needs `CRON_SECRET` in Vercel.
+- "Download backup" on the dashboard saves the same file to your device. "Restore" adds only what is missing.
+- Uploaded pictures are not in the backup file. Keep the originals.
+
 ## Your content
 
 - Text, schedule, venue: `src/lib/wedding.ts`

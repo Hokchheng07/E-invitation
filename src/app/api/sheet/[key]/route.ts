@@ -10,7 +10,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ key: st
   const { key } = await params;
   if (!sheetKeyMatches(key)) return new Response("Not found", { status: 404 });
 
-  const guests = await listGuestsWithStatus();
+  const { guests } = await listGuestsWithStatus();
   const rows = [
     ["Name", "Side", "Group", "Max people", "Opened", "RSVP", "People coming", "Gift sent", "Message", "Invitation link", "Added"],
     ...guests.map((g) => [

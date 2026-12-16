@@ -2,8 +2,9 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { addEvent, createGuest, deleteGuest, getGuestBySlug, type Guest } from "@/lib/guests";
+import { addEvent, addFirstView, addMissing, createGuest, deleteGuest, getGuestBySlug, restoreGuest, type Guest } from "@/lib/guests";
 import { endSession, isSignedIn, passcodeMatches, startSession } from "@/lib/auth";
+import { parseBackup } from "@/lib/backup";
 import { isGroup, isSide } from "@/lib/sides";
 import type { InviteStyle } from "@/lib/wedding";
 
@@ -11,18 +12,26 @@ import type { InviteStyle } from "@/lib/wedding";
 
 export async function markViewed(slug: string) {
   const guest = await getGuestBySlug(slug);
-  if (guest) await addEvent(guest.id, "viewed");
+  if (guest) await addFirstView(guest.id);
 }
 
 export type RsvpState = { ok: boolean; attending?: boolean; error?: string };
 
 export async function submitRsvp(slug: string, _prev: RsvpState, form: FormData): Promise<RsvpState> {
-  const guest = await getGuestBySlug(slug);
-  if (!guest) return { ok: false, error: "This invitation link is not valid." };
-  const attending = form.get("attending") === "yes";
-  const party = Math.min(Math.max(Number(form.get("party") ?? 1) || 1, 1), guest.party_max);
-  const message = String(form.get("message") ?? "").trim().slice(0, 500) || null;
-  await addEvent(guest.id, attending ? "rsvp_yes" : "rsvp_no", { party_size: attending ? party : null, message });
+  const answer = form.get("attending");
+  if (answer !== "yes" && answer !== "no") return { ok: false, error: "សូមជ្រើសរើសចម្លើយ · Please choose an answer." };
+  const attending = answer === "yes";
+  // Say "thank you" only after the database has confirmed the reply.
+  try {
+    const guest = await getGuestBySlug(slug);
+    if (!guest) return { ok: false, error: "This invitation link is not valid." };
+    const party = Math.min(Math.max(Math.floor(Number(form.get("party"))) || 1, 1), guest.party_max);
+    const message = String(form.get("message") ?? "").trim().slice(0, 500) || null;
+    await addEvent(guest.id, attending ? "rsvp_yes" : "rsvp_no", { party_size: attending ? party : null, message });
+  } catch (e) {
+    console.error("submitRsvp failed:", e);
+    return { ok: false, error: "មិនទាន់រក្សាទុកទេ សូមព្យាយាមម្តងទៀត · Your reply was not saved yet. Please try again." };
+  }
   revalidatePath("/dashboard");
   return { ok: true, attending };
 }
@@ -77,8 +86,41 @@ export async function addGuest(_prev: AddGuestState, form: FormData): Promise<Ad
   return { ok: true, guest };
 }
 
-export async function removeGuest(id: string) {
-  if (!(await isSignedIn())) return;
-  await deleteGuest(id);
+async function changeGuest(run: () => Promise<void>): Promise<{ error?: string }> {
+  if (!(await isSignedIn())) return { error: "Please sign in again." };
+  try {
+    await run();
+  } catch (e) {
+    console.error("changeGuest failed:", e);
+    return { error: "That did not work. Nothing was changed. Please try again." };
+  }
   revalidatePath("/dashboard");
+  return {};
+}
+
+export async function removeGuest(id: string) {
+  return changeGuest(() => deleteGuest(id));
+}
+
+export async function undeleteGuest(id: string) {
+  return changeGuest(() => restoreGuest(id));
+}
+
+export type RestoreState = { done?: string; error?: string };
+
+// Adds guests and replies that are in the file but missing from the database. Never overwrites.
+export async function restoreBackup(_prev: RestoreState, form: FormData): Promise<RestoreState> {
+  if (!(await isSignedIn())) return { error: "Please sign in again." };
+  const file = form.get("backup");
+  if (!(file instanceof File) || file.size === 0) return { error: "Choose a backup file." };
+  const data = parseBackup(await file.text());
+  if (!data) return { error: "This is not a guest backup file." };
+  try {
+    const added = await addMissing(data);
+    revalidatePath("/dashboard");
+    return { done: `Put back ${added.guests} guests and ${added.events} replies or visits. Existing guests were not changed.` };
+  } catch (e) {
+    console.error("restoreBackup failed:", e);
+    return { error: "The restore stopped before the end. It is safe to try the same file again." };
+  }
 }

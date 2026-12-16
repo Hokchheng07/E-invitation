@@ -2,11 +2,20 @@
 
 import { useActionState, useState } from "react";
 import { Check, Minus, Plus, X } from "lucide-react";
+
 import { submitRsvp, type RsvpState } from "@/app/actions";
 export function Rsvp({ slug, guestName, partyMax }: { slug?: string; guestName?: string; partyMax: number }) {
-  const action = submitRsvp.bind(null, slug ?? "");
+  // A lost connection shows a message and keeps the form, instead of breaking the page.
+  const action = async (prev: RsvpState, form: FormData): Promise<RsvpState> => {
+    try {
+      return await submitRsvp(slug ?? "", prev, form);
+    } catch {
+      return { ok: false, error: "មិនទាន់រក្សាទុកទេ សូមពិនិត្យអ៊ីនធឺណិត រួចព្យាយាមម្តងទៀត · Your reply was not saved yet. Check your internet and try again." };
+    }
+  };
   const [state, formAction, pending] = useActionState<RsvpState, FormData>(action, { ok: false });
   const [party, setParty] = useState(1);
+  const [message, setMessage] = useState("");
 
   if (!slug) {
     return <p className="card p-6 text-center text-cream/85">សូមបើកតំណភ្ជាប់ផ្ទាល់ខ្លួនរបស់អ្នក ដើម្បីឆ្លើយតប។<br /><span className="font-serif text-sm italic text-muted">Open your personal invitation link to reply.</span></p>;
@@ -43,9 +52,9 @@ export function Rsvp({ slug, guestName, partyMax }: { slug?: string; guestName?:
           </div>
           <label className="block">
             <span className="mb-2 block text-sm text-muted">ពាក្យជូនពរ · Message (optional)</span>
-            <textarea name="message" maxLength={500} rows={3} className="w-full rounded-2xl border border-gold/25 bg-plum-deep/60 p-3 text-cream placeholder:text-muted/70 focus:border-gold focus:outline-none" placeholder="Send your wishes to the couple…" />
+            <textarea name="message" value={message} onChange={(e) => setMessage(e.target.value)} maxLength={500} rows={3} className="w-full rounded-2xl border border-gold/25 bg-plum-deep/60 p-3 text-cream placeholder:text-muted/70 focus:border-gold focus:outline-none" placeholder="Send your wishes to the couple…" />
           </label>
-          {state.error && <p className="text-sm text-sakura">{state.error}</p>}
+          {state.error && <p role="alert" className="text-sm text-sakura">{state.error}</p>}
           <div className="grid grid-cols-2 gap-3">
             <button name="attending" value="no" disabled={pending} className="inline-flex items-center justify-center gap-2 rounded-full border border-sakura/50 py-3 text-sakura disabled:opacity-60">
               <X className="size-4" /> មិនអាចមកបាន

@@ -7,7 +7,8 @@ create table if not exists public.guests (
   guest_group text not null default 'other' check (guest_group in ('friend','family','relative','other')),
   invite_style text not null default 'A' check (invite_style in ('A','B','C')),
   party_max int not null default 2,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  deleted_at timestamptz
 );
 
 create table if not exists public.guest_events (
@@ -24,3 +25,4 @@ create index if not exists guest_events_guest_id_idx on public.guest_events(gues
 -- Row Level Security on, with no public policies, so the anon key cannot read guest lists.
 alter table public.guests enable row level security;
 alter table public.guest_events enable row level security;
+revoke all on public.guests, public.guest_events from anon, authenticated;

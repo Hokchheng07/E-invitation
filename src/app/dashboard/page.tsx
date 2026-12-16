@@ -1,17 +1,19 @@
 import Link from "next/link";
 import { requireCouple, sheetKey } from "@/lib/auth";
 import { listGuestsWithStatus, storageMode } from "@/lib/guests";
+import { latestDailyBackup } from "@/lib/backup";
 import { siteUrl, wedding } from "@/lib/wedding";
 import { logout } from "@/app/actions";
 import { AddGuest } from "./add-guest";
 import { GuestList } from "./guest-list";
+import { BackupCard } from "./backup-card";
 import { SheetLink } from "./sheet-link";
 
 export const metadata = { title: "Dashboard", robots: { index: false } };
 
 export default async function Dashboard() {
   await requireCouple();
-  const guests = await listGuestsWithStatus();
+  const [{ guests, deleted }, lastBackup] = await Promise.all([listGuestsWithStatus(), latestDailyBackup()]);
   const stats = {
     invited: guests.length,
     viewed: guests.filter((g) => g.viewed).length,
@@ -55,8 +57,9 @@ export default async function Dashboard() {
         </section>
 
         <AddGuest siteUrl={siteUrl} />
-        <GuestList guests={guests} siteUrl={siteUrl} />
+        <GuestList guests={guests} deleted={deleted} siteUrl={siteUrl} />
         <SheetLink url={`${siteUrl}/api/sheet/${sheetKey()}`} />
+        <BackupCard last={lastBackup} />
       </div>
     </main>
   );

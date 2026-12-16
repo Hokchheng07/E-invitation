@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Clock, ExternalLink, MapPin, Phone } from "lucide-react";
 import { wedding, type InviteStyle } from "@/lib/wedding";
 import { hasMusic } from "@/lib/assets";
-import { getSiteContent } from "@/lib/site-content";
+import { getPublicContent } from "@/lib/site-content";
 import { Experience } from "./experience";
 import { Petals } from "./petals";
 import { Divider, Monogram, SectionTitle } from "./ornaments";
@@ -26,7 +26,7 @@ const nav = [
 
 export async function Invitation({ guestName, slug, style = "A", partyMax = 2 }: Props) {
   // Portraits, gallery and gift details can be changed from the dashboard.
-  const content = await getSiteContent();
+  const content = await getPublicContent();
   const { venue } = wedding;
   return (
     <div className="plum-glow">
@@ -99,11 +99,11 @@ export async function Invitation({ guestName, slug, style = "A", partyMax = 2 }:
             <SectionTitle km="ការឆ្លើយតប" en="Will you attend?" eyebrow="RSVP" />
             <Rsvp slug={slug} guestName={guestName} partyMax={partyMax} />
             {/* Gift KHQR, shown on the page right below the RSVP form. */}
-            <div id="gift" className="card mt-6 scroll-mt-16 p-6">
+            {content.gift && <div id="gift" className="card mt-6 scroll-mt-16 p-6">
               <p className="text-center font-display text-xl text-gold">ចងដៃ · Gift</p>
               <p className="mt-2 mb-5 text-center text-sm text-cream/85">វត្តមានរបស់អ្នកគឺជាអំណោយដ៏មានតម្លៃបំផុត។<br /><span className="font-serif italic text-muted">Your presence is the greatest gift.</span></p>
               <GiftPanel slug={slug} gift={content.gift} />
-            </div>
+            </div>}
           </section>
 
           {/* Thank you */}

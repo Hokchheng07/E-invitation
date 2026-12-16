@@ -34,17 +34,23 @@ function storage() {
   return client;
 }
 
-async function readSaved(): Promise<Saved> {
+// Throws when the saved content exists but cannot be read. Treating that as "nothing saved" would
+// show the old bank details, or overwrite the couple's changes on the next edit.
+export async function readSaved(): Promise<Saved> {
   const s = storage();
+  if (s) {
+    const { data, error } = await s.storage.from(BUCKET).download(CONTENT_FILE);
+    if (data) return JSON.parse(await data.text()) as Saved;
+    const list = await s.storage.from(BUCKET).list("", { search: CONTENT_FILE });
+    const missing = list.data ? !list.data.some((f) => f.name === CONTENT_FILE) : /not found/i.test(list.error?.message ?? "");
+    if (missing) return {};
+    throw new Error(`Could not read the saved invitation content: ${error?.message}`);
+  }
   try {
-    if (s) {
-      const { data, error } = await s.storage.from(BUCKET).download(CONTENT_FILE);
-      if (error || !data) return {};
-      return JSON.parse(await data.text()) as Saved;
-    }
     return JSON.parse(await fs.readFile(LOCAL_FILE, "utf8")) as Saved;
-  } catch {
-    return {};
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") return {};
+    throw e;
   }
 }
 
@@ -91,20 +97,38 @@ async function defaults(): Promise<SiteContent> {
   };
 }
 
-// One read per request, shared by everything on the page.
-export const getSiteContent = cache(async (): Promise<SiteContent> => {
-  const [base, saved] = await Promise.all([defaults(), readSaved()]);
+function merge(base: SiteContent, saved: Saved): SiteContent {
   return {
     groomPhoto: saved.groomPhoto ?? base.groomPhoto,
     bridePhoto: saved.bridePhoto ?? base.bridePhoto,
     gallery: saved.gallery ?? base.gallery,
     gift: { ...base.gift, ...saved.gift },
   };
+}
+
+// For the dashboard editor: fails rather than showing content that may be out of date.
+export async function getSiteContent(): Promise<SiteContent> {
+  const [base, saved] = await Promise.all([defaults(), readSaved()]);
+  return merge(base, saved);
+}
+
+// For guests: one read per request. If storage does not answer, the invitation still opens with the last
+// content seen, or with the built-in photos and no gift details (never a possibly wrong bank account).
+let lastGood: Saved | undefined;
+export const getPublicContent = cache(async (): Promise<Omit<SiteContent, "gift"> & { gift: Gift | null }> => {
+  const base = await defaults();
+  try {
+    lastGood = await readSaved();
+  } catch (e) {
+    console.error(e);
+    if (!lastGood) return { ...base, gift: null };
+  }
+  return merge(base, lastGood);
 });
 
 export async function updateSiteContent(change: (current: SiteContent) => Saved) {
-  const [current, saved] = await Promise.all([getSiteContent(), readSaved()]);
-  await writeSaved({ ...saved, ...change(current) });
+  const [base, saved] = await Promise.all([defaults(), readSaved()]);
+  await writeSaved({ ...saved, ...change(merge(base, saved)) });
 }
 
 // Saves an uploaded picture. Photos become JPEG at most 2000 px; the QR stays PNG so it scans sharply.
