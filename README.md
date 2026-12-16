@@ -32,6 +32,7 @@ Without Supabase keys, guests are saved to `.data/guests.json` so the demo works
 - Vercel calls `/api/backup` every day (`vercel.json`, about 1 AM in Cambodia). It saves all guests and replies
   as one file per day in the private Supabase Storage bucket `guest-backups`. It needs `CRON_SECRET` in Vercel.
 - "Download backup" on the dashboard saves the same file to your device. "Restore" adds only what is missing.
+- "Download PDF" is a printable guest list (`src/lib/guest-pdf.ts`). It cannot be restored from.
 - Uploaded pictures are not in the backup file. Keep the originals.
 
 ## Your content

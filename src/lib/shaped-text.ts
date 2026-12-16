@@ -19,6 +19,27 @@ function loadFont(file: string) {
   return f;
 }
 
+export type Glyph = { id: number; x: number; y: number; path: string };
+
+/** Glyph outlines and positions in units of the font size (y up). */
+export async function shapeGlyphs(text: string, file: string): Promise<{ glyphs: Glyph[]; width: number; upem: number }> {
+  const font = await loadFont(file);
+  const upem = font.face.upem;
+  const buffer = new hb.Buffer();
+  buffer.addText(text);
+  buffer.guessSegmentProperties();
+  hb.shape(font, buffer);
+  const pos = buffer.getGlyphPositions();
+  let pen = 0;
+  const glyphs = buffer.getGlyphInfos().map((g, i) => {
+    const p = pos[i];
+    const glyph = { id: g.codepoint, x: (pen + p.xOffset) / upem, y: p.yOffset / upem, path: font.glyphToPath(g.codepoint) };
+    pen += p.xAdvance;
+    return glyph;
+  });
+  return { glyphs, width: pen / upem, upem };
+}
+
 export type TextOpts = { font: string; size: number; x: number; y: number; fill: string; anchor?: "start" | "middle" | "end"; maxWidth?: number };
 
 export async function shapedText(text: string, o: TextOpts): Promise<string> {
