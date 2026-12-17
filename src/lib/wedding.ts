@@ -37,6 +37,14 @@ export const wedding = {
     { time: "5:00 PM", km: "អញ្ជើញភ្ញៀវកិត្តិយសពិសាភោជនាហារ នៅសាលមហោស្រពស្ទឹងសង្កែ (អាគារ B) ខេត្តបាត់ដំបង", en: "Wedding dinner reception" },
   ],
   // Plays from YouTube when a guest taps the music button. If public/music.mp3 exists, that plays instead.
+  // Dress code colours, shown above the gallery. Names are read aloud by screen readers.
+  dressCode: [
+    { hex: "#0D1B38", name: "Navy" },
+    { hex: "#4A153E", name: "Plum" },
+    { hex: "#F2A2B8", name: "Pink" },
+    { hex: "#556B30", name: "Olive green" },
+    { hex: "#C4C4C4", name: "Silver grey" },
+  ],
   song: { youtubeId: "XKNgycbj1qo", title: "ថ្ងៃដែលរង់ចាំ · ថុល សុភិទិ" },
   // Gift (ចងដៃ). Fill with the couple's own details; put their KHQR at /public/gift-qr.png.
   gift: {

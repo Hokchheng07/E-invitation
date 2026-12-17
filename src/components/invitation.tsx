@@ -70,6 +70,20 @@ export async function Invitation({ guestName, slug, style = "A", partyMax = 2 }:
             <Timeline steps={wedding.schedule} />
           </section>
 
+          {/* Dress code */}
+          <section id="dress-code" className="scroll-mt-16 pt-20">
+            <SectionTitle km="ពណ៌សម្លៀកបំពាក់" en="Dress code colours" />
+            <ul className="flex justify-center gap-3 sm:gap-4" aria-label="Dress code colours">
+              {wedding.dressCode.map((c) => (
+                // The gold ring keeps the dark navy and plum visible on the plum page.
+                <li key={c.hex} className="size-14 rounded-full border-2 border-gold/60 sm:size-16" style={{ backgroundColor: c.hex }}>
+                  <span className="sr-only">{c.name}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-center text-sm text-cream/85">សូមស្លៀកពាក់ពណ៌ទាំងនេះ<br /><span className="font-serif italic text-muted">Please dress in these colours</span></p>
+          </section>
+
           {/* Gallery */}
           <section id="gallery" className="scroll-mt-16 pt-20">
             <SectionTitle km="រូបថតអនុស្សាវរីយ៍" en="Our gallery" eyebrow="Memories together" />
