@@ -46,7 +46,7 @@ export const wedding = {
     { hex: "#C4C4C4", name: "Silver grey" },
   ],
   song: { youtubeId: "XKNgycbj1qo", title: "ថ្ងៃដែលរង់ចាំ · ថុល សុភិទិ" },
-  // Gift (ចងដៃ). Fill with the couple's own details; put their KHQR at /public/gift-qr.png.
+  // Gift (ចំណងដៃ). Fill with the couple's own details; put their KHQR at /public/gift-qr.png.
   gift: {
     bank: process.env.NEXT_PUBLIC_GIFT_BANK || "ACLEDA Bank",
     holder: process.env.NEXT_PUBLIC_GIFT_HOLDER || "Account holder name",

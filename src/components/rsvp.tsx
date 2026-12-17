@@ -28,7 +28,7 @@ export function Rsvp({ slug, guestName, partyMax }: { slug?: string; guestName?:
         <div className="card p-8 text-center">
           <p className="font-display text-xl text-gold">អរគុណសម្រាប់ការឆ្លើយតប</p>
           <p className="mt-2 text-cream/90">យើងខ្ញុំនឹកអ្នក! ប្រសិនបើចង់ផ្ញើចំណងដៃ អាចស្កេន QR ខាងក្រោម។</p>
-          <p className="font-serif text-sm italic text-muted">We&apos;ll miss you. If you&apos;d like to send a gift (ចងដៃ), you can scan below.</p>
+          <p className="font-serif text-sm italic text-muted">We&apos;ll miss you. If you&apos;d like to send a gift (ចំណងដៃ), you can scan below.</p>
         </div>
       ) : state.ok && state.attending ? (
         <div className="card p-8 text-center">

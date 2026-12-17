@@ -78,7 +78,7 @@ export function GiftEditor({ gift }: { gift: Gift }) {
   }, { ok: false });
   return (
     <section className="card mt-6 p-5">
-      <h2 className="font-display text-lg text-gold">ចងដៃ · Gift QR</h2>
+      <h2 className="font-display text-lg text-gold">ចំណងដៃ · Gift QR</h2>
       <form action={action} className="mt-4 grid gap-5 sm:grid-cols-[12rem_1fr]">
         <label className="block cursor-pointer">
           <span className="mb-1 block text-xs text-muted">KHQR picture (tap to change)</span>

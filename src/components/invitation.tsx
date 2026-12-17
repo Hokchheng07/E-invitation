@@ -81,7 +81,6 @@ export async function Invitation({ guestName, slug, style = "A", partyMax = 2 }:
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-center text-sm text-cream/85">សូមស្លៀកពាក់ពណ៌ទាំងនេះ<br /><span className="font-serif italic text-muted">Please dress in these colours</span></p>
           </section>
 
           {/* Gallery */}
@@ -114,7 +113,7 @@ export async function Invitation({ guestName, slug, style = "A", partyMax = 2 }:
             <Rsvp slug={slug} guestName={guestName} partyMax={partyMax} />
             {/* Gift KHQR, shown on the page right below the RSVP form. */}
             {content.gift && <div id="gift" className="card mt-6 scroll-mt-16 p-6">
-              <p className="text-center font-display text-xl text-gold">ចងដៃ · Gift</p>
+              <p className="text-center font-display text-xl text-gold">ចំណងដៃ · Gift</p>
               <p className="mt-2 mb-5 text-center text-sm text-cream/85">វត្តមានរបស់អ្នកគឺជាអំណោយដ៏មានតម្លៃបំផុត។<br /><span className="font-serif italic text-muted">Your presence is the greatest gift.</span></p>
               <GiftPanel slug={slug} gift={content.gift} />
             </div>}
@@ -126,6 +125,10 @@ export async function Invitation({ guestName, slug, style = "A", partyMax = 2 }:
             <p className="text-cream/90">វត្តមានរបស់លោកអ្នក គឺជាកិត្តិយសដ៏ធំធេងសម្រាប់ក្រុមគ្រួសារយើងខ្ញុំ។</p>
             <p className="mt-2 font-serif text-sm italic text-muted">Your presence would be the greatest gift of all.</p>
             <p className="gold-text mt-6 font-display text-lg leading-loose">{wedding.coupleShortKm}</p>
+            <p className="mt-12 font-serif text-xs text-muted">
+              Made with <span role="img" aria-label="love" className="mx-0.5">❤️</span> by{" "}
+              <a href="https://web.facebook.com/hok.chheng.79/" target="_blank" rel="noopener noreferrer" className="text-gold-soft underline decoration-gold/40 underline-offset-2 hover:text-gold">Hok Chheng</a>
+            </p>
           </section>
         </main>
         <BottomBar />
